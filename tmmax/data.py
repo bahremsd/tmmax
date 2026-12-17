@@ -387,13 +387,13 @@ def create_nk_list(material_distribution: ArrayLike,
         # Return the updated nk_carry array
         return nk_carry
 
-    # Initialize the nk_carry array as a complex64 array with the same size as material_distribution
-    # Use the fori_loop to iterate over all layers and populate the nk_carry array with nk values
-    complete_nk_list = fori_loop(0, 
-                                 len(material_distribution), 
-                                 update_nk_list, 
-                                 material_distribution.astype('complex64'))
-    
+    # Preserve the precision of the interpolated optical constants.
+    nk_dtype = jnp.result_type(data, wavelength, jnp.complex64)
+    complete_nk_list = fori_loop(
+        0, len(material_distribution), update_nk_list,
+        jnp.zeros(material_distribution.shape, dtype=nk_dtype),
+    )
+
     # Return the complete list of complex refractive indices for all layers
     return complete_nk_list
 

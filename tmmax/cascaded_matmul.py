@@ -152,7 +152,7 @@ def coh_cascaded_matrix_multiplication(phases: ArrayLike, rts: ArrayLike) -> Arr
 
     # Initialize the result as a 2x2 identity matrix of complex numbers
     # The identity matrix serves as the neutral element for matrix multiplication.
-    initial_value = jnp.eye(2, dtype=jnp.complex64)
+    initial_value = jnp.eye(2, dtype=jnp.result_type(phase_rt_stack, jnp.complex64))
 
     # Use the `lax.scan` function to iteratively multiply matrices over the layers
     # `coh_matmul` is a user-defined function (not shown here) that performs the matrix multiplication for a single layer.
@@ -241,7 +241,9 @@ def incoh_cascaded_matrix_multiplication(forward_magnitudes: ArrayLike, backward
     pass_rf_tf_rb_tb_stack = jnp.concat([jnp.expand_dims(layer_passes, 1), forward_magnitudes, backward_magnitudes], axis=1)
 
     # Initialize the matrix as a 2x2 identity matrix (represents no transformation initially)
-    initial_value = jnp.eye(2, dtype=jnp.float32)
+    # Division in incoh_matmul also promotes integer inputs to floating point.
+    carry_dtype = jnp.result_type(pass_rf_tf_rb_tb_stack, 1.0)
+    initial_value = jnp.eye(2, dtype=carry_dtype)
 
     # Perform a scan (folding operation) over layers, applying matmul_incoherent iteratively
     result, _ = scan(incoh_matmul, initial_value, pass_rf_tf_rb_tb_stack)

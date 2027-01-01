@@ -1,0 +1,715 @@
+{
+  "ALON": {
+    "source": "T. M. Hartnett et al., Optical properties of ALON (aluminum oxynitride), IR Phys. Technol. 39, 203-211 (1998)",
+    "doi": "https://doi.org/10.1016/S1350-4495(98)00007-3",
+    "url": "",
+    "licence": "unknown",
+    "method": "Nitrogen content: 5.88 at.%.",
+    "table_range_um": [
+      0.23999999463558197,
+      5.599999904632568
+    ],
+    "n_points": 12,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "acc3af022a437d57a1b2f4560c7769237481ad6d575f1f8a775e8cb616451c3f",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Jump in k at 0.24-0.34 um is a warning in the snapshot (not accepted)."
+  },
+  "Air": {
+    "source": "E. R. Peck and K. Reeder, Dispersion of air, J. Opt. Soc. Am. 62, 958-962 (1972)",
+    "doi": "https://doi.org/10.1364/JOSA.62.000958",
+    "url": "",
+    "licence": "unknown",
+    "method": "Standard air: dry air at 15 degC, 101.325 kPa and with 450 ppm CO2 content.",
+    "table_range_um": [
+      0.20000000298023224,
+      10.0
+    ],
+    "n_points": 102,
+    "dtype": "float32",
+    "temperature_K": 288.15,
+    "sha256_npy": "308f9f2214c56f82f88e6cbc261460b809f17f040afa4357988ae8855e842b6c",
+    "flags": [
+      "narrow_range"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table covers 0.2-10 um, hence narrow_range."
+  },
+  "Al2O3": {
+    "source": "S. V. Zhukovsky, A. Andryieuski, O. Takayama, E. Shkondin, R. Malureanu, F. Jensen, A. V. Lavrinenko, Experimental demonstration of effective medium approximation breakdown in deeply subwavelength all-dielectric multilayers, Phys. Rev. Lett. 115, 177402 (2015)",
+    "doi": "https://doi.org/10.1103/PhysRevLett.115.177402",
+    "url": "",
+    "licence": "unknown",
+    "method": "Numerical data kindly provided by Osamu Takayama.",
+    "table_range_um": [
+      0.21100200712680817,
+      1.6898419857025146
+    ],
+    "n_points": 700,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "34058c7deac892b8f2363c0bb53d4c5374ad54612db7a13cc7abe7fb8d797371",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "CaF2": {
+    "source": "Q. Zheng, X. Wang, D. Thompson, Temperature-dependent optical properties of monocrystalline CaF2, BaF2, and MgF2",
+    "doi": "https://doi.org/10.1364/OME.496246",
+    "url": "",
+    "licence": "unknown",
+    "method": "The supplementary materials of the original publication contain coefficients of the Sellmeier formula for multiple temperatures in the range of 21 degC to 368 degC.",
+    "table_range_um": [
+      0.1379999965429306,
+      2.3259999752044678
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "a6955900975f5fdb6a5eaa71d5a09a657cb2145cf991a965878b168493e834ad",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "CdS": {
+    "source": "R. E. Treharne, A. Seymour-Pierce, K. Durose, K. Hutchings, S. Roncallo, D. Lane, Optical design and fabrication of fully sputtered CdTe/CdS solar cells",
+    "doi": "https://doi.org/10.1088/1742-6596/286/1/012038",
+    "url": "",
+    "licence": "unknown",
+    "method": "A CdS film was deposited on to a soda-lime glass substrate using RF magnetron sputtering. A variable-angle ellipsometer was used to take amplitude and phase change measurements. The refractive index and extinction coefficient was extracted from a multi-oscillator model fit to the ellipsometry data, as a function of wavelength, from 300 to 1500 nm.",
+    "table_range_um": [
+      0.3014175295829773,
+      1.4979381561279297
+    ],
+    "n_points": 583,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "33a01bcdcfe236c76da64265472733a853a7a663c4a8a381a1d83b03a2ea5696",
+    "flags": [
+      "k_negative_noise"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "k_min = -3.22e-17 is numerical noise (guide section 4); the data file is not edited."
+  },
+  "CdTe": {
+    "source": "R. E. Treharne, A. Seymour-Pierce, K. Durose, K. Hutchings, S. Roncallo, D. Lane, Optical design and fabrication of fully sputtered CdTe/CdS solar cells",
+    "doi": "https://doi.org/10.1088/1742-6596/286/1/012038",
+    "url": "",
+    "licence": "unknown",
+    "method": "",
+    "table_range_um": [
+      0.3014175295829773,
+      1.4979381561279297
+    ],
+    "n_points": 583,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "07785bb8a8f5451bf25757989125151c90db671fe292484698729c071a63e8d3",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "sample description not documented (previous text repeated the CdS entry)"
+  },
+  "CeF3": {
+    "source": "Luis V. Rodriguez-de Marcos, Juan I. Larruquert, Jose A. Mendez, and Jose A. Aznarez, \"Self-consistent optical constants of MgF2, LaF3, and CeF3 films,\" Opt. Mater. Express 7, 989-1006 (2017)",
+    "doi": "https://doi.org/10.1364/OME.7.000989",
+    "url": "",
+    "licence": "unknown",
+    "method": "40 nm film prepared by evaporation from tungsten boat at 250 degC.",
+    "table_range_um": [
+      0.02979869954288006,
+      2.0169999599456787
+    ],
+    "n_points": 482,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "51411071038b16411d8137051c2ec9fec80f0583ac2b520c0de79e22b042ff1c",
+    "flags": [
+      "fuv_oriented_table",
+      "k_overestimated_visible"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "FUV-oriented table starting near 0.03 um; k at 0.55 um is above SiO2's, too lossy for coating films."
+  },
+  "Ge": {
+    "source": "Tatiana Amotchkina, Michael Trubetskov, Daniel Hahner, and Vladimir Pervak, Characterization of e-beam evaporated Ge, YbF3, ZnS, and LaF3 thin films for laser-oriented coatings, Appl. Opt. 59, A40-A47 (2020)",
+    "doi": "https://doi.org/10.1364/AO.59.000A40",
+    "url": "",
+    "licence": "unknown",
+    "method": "0.42 um Ge_3 film deposited on 1 mm thick ZnSe substrate by e-beam evaporation at 120 degC substrate temperature.",
+    "table_range_um": [
+      0.4000000059604645,
+      15.0
+    ],
+    "n_points": 1721,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "b1657bc3035a6e8ce9d52c776bf82a58e686a6339e05a62da0ffe2113c5857a0",
+    "flags": [
+      "extended_beyond_source"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table extends beyond the published source range; the extension point needs the source web page (not located yet)."
+  },
+  "HfO2": {
+    "source": "T.J. Bright, J.I. Watjen, Z.M. Zhang, C. Muratore, A.A. Voevodin, Optical properties of HfO2 thin films deposited by magnetron sputtering: From the visible to the far-infrared, Thin Solid Films 520(22), 6793-6802 (2012)",
+    "doi": "https://doi.org/10.1016/j.tsf.2012.07.037",
+    "url": "",
+    "licence": "unknown",
+    "method": "Thin hafnia films of thicknesses from about 180 to 500 nm deposited on Si substrates using reactive magnetron sputtering.",
+    "table_range_um": [
+      0.3846200108528137,
+      500.0
+    ],
+    "n_points": 1000,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "0b31f1f2b120e555e818228468386c951b3a161f6b8b58f1abeae5e0596c300f",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Jump in n at 16.415-16.773 um is a warning in the snapshot (no physical reason documented)."
+  },
+  "ITO": {
+    "source": "A. Minenkov, S. Hollweger, J. Duchoslav, O. Erdene-Ochir, M. Weise, E. Ermilova, ... & M. Schiek, Monitoring the electrochemical failure of indium tin oxide electrodes via operando ellipsometry complemented by electron microscopy and spectroscopy, ACS Applied Materials & Interfaces 16(7), 9517-9531 (2024)",
+    "doi": "https://doi.org/10.1021/acsami.3c17923",
+    "url": "",
+    "licence": "unknown",
+    "method": "Numerical data kindly provided by Manuela Schiek.",
+    "table_range_um": [
+      0.19146,
+      1.68869
+    ],
+    "n_points": 706,
+    "dtype": "float64",
+    "temperature_K": null,
+    "sha256_npy": "71e272824db2ee1e15fb1d83bbcfac1209d6d76ee3e5b83bab9949d9e150c40d",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "float64 npy and the csv header wavelength,n,k (both info-only)."
+  },
+  "Kischkat_Al2O3": {
+    "source": "J. Kischkat et al., Mid-infrared optical properties of thin films of aluminum oxide, titanium dioxide, silicon dioxide, aluminum nitride, and silicon nitride, Applied Optics 51(28), 6789-6798 (2012)",
+    "doi": "https://doi.org/10.1364/AO.51.006789",
+    "url": "",
+    "licence": "unknown",
+    "method": "497-nm single layer on Si substrate. Prepared by room temperature reactive sputter deposition using Al target and 2.0 SCCM O2 flux.",
+    "table_range_um": [
+      1.5394099950790405,
+      14.285710334777832
+    ],
+    "n_points": 1450,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "2cd4ba6dbbb406bfbdb6e88e88645ce1d7f2cdc4462867aba87fc9e7b6648afa",
+    "flags": [
+      "ir_only",
+      "narrow_range"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table covers 1.54-14.29 um, hence ir_only and narrow_range."
+  },
+  "Kischkat_AlN": {
+    "source": "J. Kischkat et al., Mid-infrared optical properties of thin films of aluminum oxide, titanium dioxide, silicon dioxide, aluminum nitride, and silicon nitride, Applied Optics 51(28), 6789-6798 (2012)",
+    "doi": "https://doi.org/10.1364/AO.51.006789",
+    "url": "",
+    "licence": "unknown",
+    "method": "297-nm single layer on Si substrate. Prepared by room temperature reactive sputter deposition using Al target and 2.0 SCCM N2 flux at 300 W plasma power.",
+    "table_range_um": [
+      1.5384600162506104,
+      14.285710334777832
+    ],
+    "n_points": 1451,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "d3662b105911431a5aa4903eae78b21c53a9df16ce03ca134120964293023240",
+    "flags": [
+      "ir_only",
+      "narrow_range"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table covers 1.54-14.29 um, hence ir_only and narrow_range."
+  },
+  "Kischkat_Si3N4": {
+    "source": "J. Kischkat et al., Mid-infrared optical properties of thin films of aluminum oxide, titanium dioxide, silicon dioxide, aluminum nitride, and silicon nitride, Applied Optics 51(28), 6789-6798 (2012)",
+    "doi": "https://doi.org/10.1364/AO.51.006789",
+    "url": "",
+    "licence": "unknown",
+    "method": "437-nm single layer on Si substrate. Prepared by room temperature reactive sputter deposition using Si target and 2.0 SCCM N2 flux at 300 W plasma power.",
+    "table_range_um": [
+      1.5384600162506104,
+      14.285710334777832
+    ],
+    "n_points": 1451,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "5b776b0f0eb46c05c2de5811ca2446fc250dd9cebca9b82dd48f20cb82a5855d",
+    "flags": [
+      "ir_only",
+      "narrow_range"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table covers 1.54-14.29 um, hence ir_only and narrow_range."
+  },
+  "Kischkat_SiO2": {
+    "source": "J. Kischkat et al., Mid-infrared optical properties of thin films of aluminum oxide, titanium dioxide, silicon dioxide, aluminum nitride, and silicon nitride, Applied Optics 51(28), 6789-6798 (2012)",
+    "doi": "https://doi.org/10.1364/AO.51.006789",
+    "url": "",
+    "licence": "unknown",
+    "method": "510-nm single layer on Si substrate. Prepared by room temperature reactive sputter deposition using Si target and 2.0 SCCM O2 flux.",
+    "table_range_um": [
+      1.5384600162506104,
+      14.285710334777832
+    ],
+    "n_points": 1451,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "a641015dcc74f63233464177277e9227b28c82f9e687a735abe3cd56b87f4b28",
+    "flags": [
+      "ir_only",
+      "narrow_range"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [
+      {
+        "from_um": 8.99,
+        "to_um": 9.3,
+        "reason": "real absorption band (guide section 4)"
+      }
+    ],
+    "notes": "Table covers 1.54-14.29 um, hence ir_only and narrow_range."
+  },
+  "Kischkat_TiO2": {
+    "source": "J. Kischkat et al., Mid-infrared optical properties of thin films of aluminum oxide, titanium dioxide, silicon dioxide, aluminum nitride, and silicon nitride, Applied Optics 51(28), 6789-6798 (2012)",
+    "doi": "https://doi.org/10.1364/AO.51.006789",
+    "url": "",
+    "licence": "unknown",
+    "method": "352-nm single layer on Si substrate. Prepared by room temperature reactive sputter deposition using TiO2 target.",
+    "table_range_um": [
+      1.5384600162506104,
+      14.285710334777832
+    ],
+    "n_points": 1451,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "82052fbe6a7169f85280d2209577dd370fc766edd00b0c00d17ebc1827223b77",
+    "flags": [
+      "ir_only",
+      "narrow_range"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table covers 1.54-14.29 um, hence ir_only and narrow_range."
+  },
+  "LaF3": {
+    "source": "Luis V. Rodriguez-de Marcos, Juan I. Larruquert, Jose A. Mendez, and Jose A. Aznarez, \"Self-consistent optical constants of MgF2, LaF3, and CeF3 films,\" Opt. Mater. Express 7, 989-1006 (2017)",
+    "doi": "https://doi.org/10.1364/OME.7.000989",
+    "url": "",
+    "licence": "unknown",
+    "method": "40 nm film prepared by evaporation from tungsten boat at 250 degC.",
+    "table_range_um": [
+      0.02992740087211132,
+      2.0066299438476562
+    ],
+    "n_points": 721,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "03a2f98a9afa52c65c4b572147c237a793c3dccd5ce335df538347ad58e76f08",
+    "flags": [
+      "fuv_oriented_table"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "FUV-oriented table starting near 0.03 um; check visible/NIR k before coating work."
+  },
+  "LiF": {
+    "source": "H. H. Li, Refractive index of alkali halides and its wavelength and temperature derivatives, J. Phys. Chem. Ref. Data 5(2), 329-528 (1976)",
+    "doi": "https://doi.org/10.1063/1.555536",
+    "url": "",
+    "licence": "unknown",
+    "method": "297 K (24 degC).",
+    "table_range_um": [
+      0.10000000149011612,
+      11.0
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": 297.0,
+    "sha256_npy": "12202c476dd8409476496f5eb2c67f953736163d73d7c5a116c0362c9bf1fbf3",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "MgF2": {
+    "source": "Luis V. Rodriguez-de Marcos, Juan I. Larruquert, Jose A. Mendez, and Jose A. Aznarez, \"Self-consistent optical constants of MgF2, LaF3, and CeF3 films,\" Opt. Mater. Express 7, 989-1006 (2017)",
+    "doi": "https://doi.org/10.1364/OME.7.000989",
+    "url": "",
+    "licence": "unknown",
+    "method": "40 nm film prepared by evaporation from tungsten boat at 250 degC.",
+    "table_range_um": [
+      0.02999190054833889,
+      2.001460075378418
+    ],
+    "n_points": 960,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "31db473d31b102bea3fc5280aa0cf51db50a6721f2f526a55e3c455051248127",
+    "flags": [
+      "fuv_oriented_table"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "FUV-oriented table starting near 0.03 um; check visible/NIR k before coating work."
+  },
+  "MgO": {
+    "source": "R. E. Stephens and I. H. Malitson, Index of refraction of magnesium oxide",
+    "doi": "https://doi.org/10.6028/jres.049.025",
+    "url": "",
+    "licence": "unknown",
+    "method": "23.3 degC. Formula for entire transmission range; use the other formula for more accurate index values in the visible.",
+    "table_range_um": [
+      0.36000001430511475,
+      5.400000095367432
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": 296.45,
+    "sha256_npy": "b6dbd1bc7efdd0fb25e563a9ec1905d3612a67e81ea6a54e61d6bf948b667b28",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "NaF": {
+    "source": "H. H. Li, Refractive index of alkali halides and its wavelength and temperature derivatives",
+    "doi": "https://doi.org/10.1063/1.555536",
+    "url": "",
+    "licence": "unknown",
+    "method": "297 K (24 degC).",
+    "table_range_um": [
+      0.15000000596046448,
+      17.0
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": 297.0,
+    "sha256_npy": "09a0bc6a285ed2c6ea2ee41dee63dad5b2b29f960445a977603f8d89b1a26f82",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "Nb2O5": {
+    "source": "L. Gao, F. Lemarchand, M. Lequime, Exploitation of multiple incidences spectrometric measurements for thin film reverse engineering, Opt. Express 20(14), 15734-15751 (2012)",
+    "doi": "https://doi.org/10.1364/OE.20.015734",
+    "url": "",
+    "licence": "unknown",
+    "method": "500-nm monolayer deposited on BK7 substrate using the magnetron sputtering technique.",
+    "table_range_um": [
+      0.25,
+      2.5
+    ],
+    "n_points": 451,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "909c06877581aaa71c3c91d7b8d9f5a669c93574ea68a3ce702feab4b4db86d1",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "PbF2": {
+    "source": "I. H. Malitson and M. J. Dodge, \"Refraction and dispersion of lead fluoride,\" Journal of the Optical Society of America 59(4) (1969)",
+    "doi": "",
+    "url": "",
+    "licence": "unknown",
+    "method": "as cited in Handbook of Optics, 2nd edition, Vol. 2. McGraw-Hill 1994, ISBN 10: 0070479747",
+    "table_range_um": [
+      0.30000001192092896,
+      11.899999618530273
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "fd67221768d92e482942080c9844a6b2695b0fba1e53b0aa8d52166867a5ac1b",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "Sc2O3": {
+    "source": "A. Belosludtsev, K. Juskevicius, L. Ceizaris, R. Samuilovas, S. Stanionyte, V. Jasulaitiene, ... & S. Kicas, Correlation between stoichiometry and properties of scandium oxide films prepared by reactive magnetron sputtering, Applied Surface Science 427, 312-318 (2018)",
+    "doi": "https://doi.org/10.1016/j.apsusc.2017.08.068",
+    "url": "",
+    "licence": "unknown",
+    "method": "Stoichiometric 270 +-5 nm film on SiO2 substrate.",
+    "table_range_um": [
+      0.23000000417232513,
+      1.2000000476837158
+    ],
+    "n_points": 486,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "431b9b67d88a1c331912caae12c71ede3b2ca5a0b2d62d5d22782a832e5f878c",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "Si": {
+    "source": "E. Shkondin, O. Takayama, M. E. Aryaee Panah, P. Liu, P. V. Larsen, M. D. Mar, F. Jensen, and A. V. Lavrinenko, Large-scale high aspect ratio Al-doped ZnO nanopillars arrays as anisotropic metamaterials, Opt. Mater. Express 7, 1606-1627 (2017)",
+    "doi": "https://doi.org/10.1364/OME.7.001606",
+    "url": "",
+    "licence": "unknown",
+    "method": "Numerical data kindly provided by Osamu Takayama, Bulk silicone.",
+    "table_range_um": [
+      2.0,
+      20.0
+    ],
+    "n_points": 1801,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "668344567da4649d0e0bdb5a2aebab0304c0836f0bf5dc91a923ba05f315f312",
+    "flags": [
+      "ir_only"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table covers 2-20 um, hence ir_only."
+  },
+  "Si3N4": {
+    "source": "",
+    "doi": "",
+    "url": "",
+    "licence": "unknown",
+    "method": "",
+    "table_range_um": [
+      0.2070000022649765,
+      1.340000033378601
+    ],
+    "n_points": 102,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "e955a35b07ff412fb019461746ffccc7ae149d968036fa73659a3b0ebb2efe1a",
+    "flags": [
+      "extended_beyond_source"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "source not documented. Table extends beyond its source range; the extension point needs the source web page (not located yet)."
+  },
+  "SiO": {
+    "source": "G. Hass and C. D. Salzberg, Optical properties of silicon monoxide in the wavelength region from 0.24 to 14.0 microns",
+    "doi": "https://doi.org/10.1364/JOSA.44.000181",
+    "url": "",
+    "licence": "unknown",
+    "method": "Data points extracted from a figure.",
+    "table_range_um": [
+      0.23999999463558197,
+      14.0
+    ],
+    "n_points": 98,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "40a58f99431453526489220e980d0402f17323fe534d12b29f29374c305699b1",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Jump in n at 9.76-10.02 um is a warning in the snapshot (no physical reason documented)."
+  },
+  "SiO2": {
+    "source": "Luis V. Rodriguez-de Marcos, Juan I. Larruquert, Jose A. Mendez, and Jose A. Aznarez, \"Self-consistent optical constants of SiO2 and Ta2O5 films,\" Opt. Mater. Express 6, 3622-3637 (2016)",
+    "doi": "https://doi.org/10.1364/OME.6.003622",
+    "url": "",
+    "licence": "unknown",
+    "method": "Oxide films were deposited by reactive electron-beam evaporation onto various sorts of substrates at 300 degC.",
+    "table_range_um": [
+      0.029971400275826454,
+      1.5106600522994995
+    ],
+    "n_points": 395,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "e25da9d506518ba3e134bc80dc29c78965ccd72b3740323c6ecb3608085c5887",
+    "flags": [
+      "k_overestimated_visible",
+      "ends_before_1550nm"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Visible k is about 1.9e-3 (too lossy for coating films); the table ends at 1.511 um so 1550 nm is clamped."
+  },
+  "SrF2": {
+    "source": "H. H. Li, Refractive index of alkaline earth halides and its wavelength and temperature derivatives",
+    "doi": "https://doi.org/10.1063/1.555616",
+    "url": "",
+    "licence": "unknown",
+    "method": "293 K (20 degC).",
+    "table_range_um": [
+      0.15000000596046448,
+      14.0
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": 293.0,
+    "sha256_npy": "eaa18728748f23d816a45d65df8566c8a1f5caeb5cfd3e9cc2f53fb2b3be9f7e",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "Ta2O5": {
+    "source": "Luis V. Rodriguez-de Marcos, Juan I. Larruquert, Jose A. Mendez, and Jose A. Aznarez, \"Self-consistent optical constants of SiO2 and Ta2O5 films,\" Opt. Mater. Express 6, 3622-3637 (2016)",
+    "doi": "https://doi.org/10.1364/OME.6.003622",
+    "url": "",
+    "licence": "unknown",
+    "method": "Oxide films were deposited by reactive electron-beam evaporation onto various sorts of substrates at 300 degC.",
+    "table_range_um": [
+      0.029493799433112144,
+      1.5142899751663208
+    ],
+    "n_points": 212,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "a6aae8bdeac828d12917d110e6360df03e040963ed82cc89c298eb0ffe3d4c85",
+    "flags": [
+      "k_overestimated_visible",
+      "ends_before_1550nm"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Visible k is about 1.1e-2 (too lossy for coating films); the table ends at 1.514 um so 1550 nm is clamped."
+  },
+  "Te": {
+    "source": "Arkadiusz Ciesielski, Lukasz Skowronski, Wojciech Pacuski, Tomasz Szoplik, Permittivity of Ge, Te and Se thin films in the 200-1500 nm spectral range. Predicting the segregation effects in silver, Materials Science in Semiconductor Processing 81, 64-67 (2018)",
+    "doi": "https://doi.org/10.1016/j.mssp.2018.03.003",
+    "url": "",
+    "licence": "unknown",
+    "method": "30 nm-thick tellurium film deposited directly on SiO2 substrate.",
+    "table_range_um": [
+      0.20000000298023224,
+      20.0
+    ],
+    "n_points": 280,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "603d4f5fc62dbc4a55c3d03004b97e018da8fa85cdfb0c03018f2de4ec683639",
+    "flags": [
+      "extended_beyond_source"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Table extends beyond the 200-1500 nm source range; the extension point needs the source web page (not located yet). The jump at 2-6 um is a splice and stays a warning."
+  },
+  "TiO2": {
+    "source": "S. V. Zhukovsky, A. Andryieuski, O. Takayama, E. Shkondin, R. Malureanu, F. Jensen, A. V. Lavrinenko, Experimental demonstration of effective medium approximation breakdown in deeply subwavelength all-dielectric multilayers, Phys. Rev. Lett. 115, 177402 (2015)",
+    "doi": "https://doi.org/10.1103/PhysRevLett.115.177402",
+    "url": "",
+    "licence": "unknown",
+    "method": "20 nm thick films on Si substrate deposited by atomic layer deposition (ALD) at 120 degC deposition temperature.",
+    "table_range_um": [
+      0.20664000511169434,
+      1.6898419857025146
+    ],
+    "n_points": 761,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "d775be2ce3232633bbfd9fe0013c29e0e07a3ca3a36b9c603cf75a5b7fc1d8f8",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "Y2O3": {
+    "source": "Y. Nigara, Measurement of the optical constants of yttrium oxide",
+    "doi": "https://doi.org/10.1143/JJAP.7.404",
+    "url": "",
+    "licence": "unknown",
+    "method": "",
+    "table_range_um": [
+      0.25,
+      9.600000381469727
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "b1e2e4ab2c653c74bb46e9fde33968d5c001323a3b9feb7dda98d0cd21ae57f0",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "ZnS": {
+    "source": "S. Ozaki and S. Adachi, Optical constants of cubic ZnS",
+    "doi": "https://doi.org/10.1143/JJAP.32.5008",
+    "url": "",
+    "licence": "unknown",
+    "method": "Fit of author's experimental data to a simplified model of the interband transitions (MDF). Room Temperature.",
+    "table_range_um": [
+      0.22139999270439148,
+      2.0
+    ],
+    "n_points": 516,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "89418c323d0692c7100ac63ad65174cb3128794deb20dc8e9d7ddd430e166a9c",
+    "flags": [
+      "k_overestimated_visible"
+    ],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": "Measured table starts at 0.2214 um (above 0.05), so fuv_oriented_table is not set; k at 0.55 um is far above SiO2's, too lossy for coating films."
+  },
+  "ZnSe": {
+    "source": "M. R. Querry, Optical constants of minerals and other materials from the millimeter to the ultraviolet",
+    "doi": "",
+    "url": "https://api.semanticscholar.org/CorpusID:92855735",
+    "licence": "unknown",
+    "method": "",
+    "table_range_um": [
+      0.5,
+      21.739099502563477
+    ],
+    "n_points": 278,
+    "dtype": "float32",
+    "temperature_K": null,
+    "sha256_npy": "f275b7ee53dd89e66a3d3b73a947034a760dfaf4e65874e6e89e152d2a03332a",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  },
+  "ZrO2": {
+    "source": "D. L Wood and K. Nassau, Refractive index of cubic zirconia stabilized with yttria",
+    "doi": "https://doi.org/10.1364/AO.21.002978",
+    "url": "",
+    "licence": "unknown",
+    "method": "Cubic zirconia; 25 degC; Y2O3 content: 12.0 mol %.",
+    "table_range_um": [
+      0.3610000014305115,
+      5.135000228881836
+    ],
+    "n_points": 101,
+    "dtype": "float32",
+    "temperature_K": 298.15,
+    "sha256_npy": "53e4afd211ac2e3e7361fe7094fba451977e970c8562545febeeaae4a42d3e0e",
+    "flags": [],
+    "extended_from_um": null,
+    "accepted_jumps": [],
+    "notes": ""
+  }
+}

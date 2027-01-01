@@ -1,0 +1,10 @@
+{
+  "case_id": "cross_ito",
+  "code": "tmm 0.2.0",
+  "content_sha256": "ed784b9bd61baeac8d6ab81d9f66067417b5154ff6de4a4558cdd1e4358506ba",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 9a81ba7e0848b132830b12e87a22a5bda1f3f94e",
+  "numpy": "2.5.3"
+}

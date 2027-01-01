@@ -1,0 +1,21 @@
+{
+ "problem": "ar_coating_glass",
+ "tmmax": "1.2.0.dev0",
+ "jax": "0.12.0.1",
+ "seed": 0,
+ "n_starts": 60,
+ "median_random_loss": 0.2102060015637911,
+ "solutions": [
+  {
+   "kind": "best_known",
+   "thickness_m": [
+    9.709797724855082e-08,
+    1.2062447761589242e-07,
+    3.428423742527407e-08,
+    1.308584926737053e-08
+   ],
+   "loss": 0.003367320885407316,
+   "source": "L-BFGS-B from 60 starts"
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "cie_1931_2deg_cmf_1nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "xbar",
+   "ybar",
+   "zbar"
+  ],
+  "publication": "CIE 1931 standard observer, 2 degrees (CIE 018:2019)",
+  "range_nm": [
+   360.0,
+   830.0
+  ],
+  "sha256": "dcdd630abbb66a3e3bee8802ed87887bc6ee2872f631130a871e961b7399a255",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 1.0
+ },
+ "cie_1964_10deg_cmf_1nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "xbar",
+   "ybar",
+   "zbar"
+  ],
+  "publication": "CIE 1964 standard observer, 10 degrees (CIE 018:2019)",
+  "range_nm": [
+   360.0,
+   830.0
+  ],
+  "sha256": "dc31296afdded6646df31e85a05b5d58008ce1ee9bce744418a496d1f37cefea",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 1.0
+ },
+ "cie_2015_2deg_cmf_1nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "xbar",
+   "ybar",
+   "zbar"
+  ],
+  "publication": "CIE 170-2:2015, 2 degree cone-fundamental-based functions",
+  "range_nm": [
+   390.0,
+   830.0
+  ],
+  "sha256": "7c0e2113ead73afd36a2d035c1791980186f6b340970bd8c0fe0b4905bed5dca",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 1.0
+ },
+ "cie_daylight_basis_5nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "S0",
+   "S1",
+   "S2"
+  ],
+  "publication": "CIE 15:2018 tables",
+  "range_nm": [
+   300.0,
+   830.0
+  ],
+  "sha256": "2a61aa4dd3ffe95362bdc55a7b45423f130bad13106c062e89dde434f22bd9d8",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 5.0
+ },
+ "cie_fluorescent_5nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "FL1",
+   "FL2",
+   "FL3",
+   "FL4",
+   "FL5",
+   "FL6",
+   "FL7",
+   "FL8",
+   "FL9",
+   "FL10",
+   "FL11",
+   "FL12"
+  ],
+  "publication": "CIE 15:2018 tables",
+  "range_nm": [
+   380.0,
+   780.0
+  ],
+  "sha256": "35b1564cefbae2dbbccb1c3b9c87ab57fee32db314009f71f0c6c7cb2b882345",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 5.0
+ },
+ "cie_illuminants_5nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "A",
+   "C",
+   "D50",
+   "D55",
+   "D65",
+   "D75"
+  ],
+  "publication": "CIE 15:2018 tables",
+  "range_nm": [
+   300.0,
+   780.0
+  ],
+  "sha256": "bd7a745c7657da0b9d968ce96dbcfc9343093536278331aee0f0f090edc0dc65",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 5.0
+ },
+ "cie_scotopic_1nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "V_prime"
+  ],
+  "publication": "CIE 1951 V'(lambda)",
+  "range_nm": [
+   380.0,
+   780.0
+  ],
+  "sha256": "c46be37ea93152f15272027998916440f18f884cb489d601fd8783a68fd412cb",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 1.0
+ },
+ "cie_test_colours_5nm": {
+  "builder": "tools/build_color_data.py",
+  "columns": [
+   "wavelength_nm",
+   "TCS01",
+   "TCS02",
+   "TCS03",
+   "TCS04",
+   "TCS05",
+   "TCS06",
+   "TCS07",
+   "TCS08",
+   "TCS09",
+   "TCS10",
+   "TCS11",
+   "TCS12",
+   "TCS13",
+   "TCS14"
+  ],
+  "publication": "CIE 13.3:1995 test colour samples 1 to 14",
+  "range_nm": [
+   360.0,
+   830.0
+  ],
+  "sha256": "b6326a31897a61a59e98a6022a8e9f0616cd157b786d0b6020745d76fcd0c370",
+  "source": "colour-science 0.4.7 (BSD-3-Clause)",
+  "step_nm": 5.0
+ }
+}

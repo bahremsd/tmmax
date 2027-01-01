@@ -1,0 +1,163 @@
+name: release
+
+# One release action: push a tag vX.Y.Z. The guard checks that the tag,
+# tmmax.__version__, the CHANGELOG heading and CITATION.cff agree; ci.yml runs
+# the full matrix; build and verify touch the distribution once; the two publish
+# jobs (trusted publishing, no API token) reuse that tested artifact.
+#
+# The file name (release.yml) and the environment names (pypi, testpypi) are part
+# of the PyPI trusted-publisher record: renaming either stops publishing until the
+# publisher is re-registered.
+
+on:
+  push:
+    tags: ["v*"]
+  # Dry run: build, verify and publish to TestPyPI only. The guard uses --no-tag.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  JAX_PLATFORMS: cpu
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      prerelease: ${{ steps.release_metadata.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check tag, version, CHANGELOG and CITATION
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python tools/check_release.py --no-tag
+          else
+            python tools/check_release.py --tag "$GITHUB_REF_NAME"
+          fi
+      - name: Read the pre-release flag
+        id: release_metadata
+        run: echo "prerelease=$(python tools/check_release.py --prerelease)" >> "$GITHUB_OUTPUT"
+
+  ci:
+    name: ci
+    needs: guard
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: build
+    needs: [guard, ci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build the sdist and wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+      - name: Check the distribution metadata
+        run: twine check dist/*
+      - name: Upload the distribution that verify will test
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  verify:
+    name: verify
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Download the distribution
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Install the exact wheel in a fresh venv and test it
+        run: python tools/ci/check_wheel.py dist --tests tests
+
+  publish-testpypi:
+    name: publish-testpypi
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    environment: testpypi
+    steps:
+      - name: Download the distribution that verify tested
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Publish to TestPyPI with trusted publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    name: publish-pypi
+    needs: publish-testpypi
+    # A manual dry run stops after TestPyPI.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    environment: pypi
+    steps:
+      - name: Download the distribution that verify tested
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Publish to PyPI with trusted publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    name: github-release
+    needs: [guard, publish-pypi]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Write the release notes from the CHANGELOG
+        run: python tools/check_release.py --notes > release-notes.md
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ needs.guard.outputs.prerelease }}" = "true" ]; then
+            gh release create "$GITHUB_REF_NAME" \
+              --title "$GITHUB_REF_NAME" \
+              --notes-file release-notes.md \
+              --prerelease
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --title "$GITHUB_REF_NAME" \
+              --notes-file release-notes.md
+          fi

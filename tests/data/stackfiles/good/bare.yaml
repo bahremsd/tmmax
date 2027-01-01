@@ -1,0 +1,6 @@
+tmmax_stack: 1
+units: {length: um, wavelength: um, angle: deg}
+incident: 1.0
+layers: []
+exit: 1.5
+sweep: {wavelength: 0.55}

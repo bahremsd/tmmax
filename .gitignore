@@ -130,3 +130,7 @@ dmypy.json
 
 # templates
 .github/templates/*
+
+# scratch files
+~$*
+*.tmp

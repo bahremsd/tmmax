@@ -6,7 +6,7 @@ Installation
 Before using :tmmgreen:`TMMax`, you need to install it on your system. This section provides detailed instructions for installing :tmmgreen:`TMMax` using two common approaches: via PyPI (**recommended for simplicity**) or by cloning the repository and installing locally (**recommended for development or contributing**).
 
 Installing via PyPI (**Recommended**)
----------------------------------
+-------------------------------------
 
 The easiest way to install :tmmgreen:`TMMax` is through PyPI, the Python Package Index. This ensures that you get the latest stable release and all necessary dependencies automatically.
 
@@ -67,6 +67,12 @@ Notes
 
 * Using a virtual environment is recommended to avoid conflicts with other Python packages.
 * The PyPI installation is ideal for general use, while local installation is more suitable for developers or users who need the latest updates.
-* Ensure that your Python version is compatible with :tmmgreen:`TMMax` (Python 3.10+ is recommended).
+* Ensure that your Python version is compatible with :tmmgreen:`TMMax` (Python 3.11 or newer).
+* ``import tmmax.tmm`` does not load matplotlib; plotting functions import it when called.
+
+Precision
+---------
+
+.. include:: _includes/precision_advice.rst
 
 Once installed, you can start exploring :tmmgreen:`TMMax` functionalities.

@@ -5,54 +5,49 @@ Credits
 
 The development of the :tmmgreen:`TMMax` library has been influenced and supported by a number of exceptional tools, libraries, and publications in the field of optical multilayer thin films. We would like to acknowledge these contributions and provide references for further exploration.
 
-Third-Party Libraries
---------------------
+Third-party libraries
+---------------------
 
-This repository occasionally utilizes approaches inspired by Steven Byrnes' [`tmm`](https://github.com/sbyrnes321/tmm) library. We sincerely thank Dr. Byrnes for developing this comprehensive and widely used resource, which has provided valuable insights for simulating multilayer optical systems.
+Some approaches are inspired by the `tmm <https://github.com/sbyrnes321/tmm>`_ library of Steven Byrnes. We sincerely thank Dr. Byrnes for this comprehensive
+and widely used resource. Other implementations of the method:
 
-In addition, for alternative implementations of multilayer thin-film simulations, we recommend the following libraries:
+- `vtmm <https://github.com/fancompute/vtmm>`_: TensorFlow, for GPUs.
+- `tmm-fast <https://github.com/MLResearchAtOSRAM/tmm_fast>`_: PyTorch, batches of stacks on CPU and GPU.
+- `PyMoosh <https://github.com/AnMoreau/PyMoosh>`_: NumPy, with beams and design tools.
 
-- [`vtmm`](https://github.com/fancompute/vtmm): A TensorFlow-based implementation suitable for GPU-accelerated computations.
-- [`tmm-fast`](https://github.com/MLResearchAtOSRAM/tmm_fast): A PyTorch-based library with multi-threading and GPU compatibility, offering a significant performance boost for batched simulations.
+:doc:`migration/index` translates between them and :tmmgreen:`TMMax`.
 
-These libraries provide excellent reference points and are particularly useful when GPU acceleration is available. We encourage users to explore them alongside :tmmgreen:`TMMax` to evaluate computational efficiency and performance under different conditions.
+Data and standards
+------------------
 
-Key Publications
+- refractive indices: `refractiveindex.info <https://refractiveindex.info/>`_ (CC0) and the papers named by ``tmmax.io.describe``;
+- solar spectrum: ASTM G173-03 reference spectrum AM1.5;
+- colour: observers, illuminants and formulas of the CIE.
+
+Key publications
 ----------------
 
-For calculating the optical properties of incoherent multilayer thin films, we follow the methodology introduced by:
-
-- _Charalambos C. Katsidis and Dimitrios I. Siapkas_, "General transfer-matrix method for optical multilayer systems with coherent, partially coherent, and incoherent interference," *Applied Optics*, 41(19):3978, 2002. [doi:10.1364/AO.41.003978](https://doi.org/10.1364/AO.41.003978)
-
-This paper provides a rigorous framework for handling coherent, partially coherent, and incoherent interference, forming a foundational reference for the calculations implemented in :tmmgreen:`TMMax`.
-
-GPU Acceleration Considerations
--------------------------------
-
-Certain transfer matrix method (TMM) implementations leverage GPU acceleration to enhance computational efficiency. For example:
-
-- `vtmm` uses TensorFlow with GPU support.
-- `tmm-fast` uses PyTorch with multi-threading and GPU compatibility.
-
-As a result, benchmark comparisons may vary significantly depending on hardware availability. Users with access to GPUs are encouraged to perform their own benchmarks to compare the performance of `TMMax`, `vtmm`, and `tmm-fast` in GPU-accelerated conditions. Detailed benchmark results and implementation notes are provided in the `benchmark` directory of this repository.
+- C. C. Katsidis and D. I. Siapkas, "General transfer-matrix method for optical multilayer systems with coherent, partially coherent, and incoherent
+  interference", *Applied Optics* 41, 3978 (2002), `doi:10.1364/AO.41.003978 <https://doi.org/10.1364/AO.41.003978>`_: incoherent layers.
+- S. J. Byrnes, "Multilayer optical calculations", `arXiv:1603.02720 <https://arxiv.org/abs/1603.02720>`_: coherent stacks, absorption and signs.
 
 Citing :tmmgreen:`TMMax`
 ------------------------
 
 If you find the :tmmgreen:`TMMax` library useful in your work, we kindly ask that you consider citing it.  
 
-The current version is available as an **arXiv** preprint. A submission to the **Journal of Open Source Software (JOSS)** is currently under review, and we will update the reference once it is published.
+The software paper is published in the **Journal of Open Source Software (JOSS)**, DOI `10.21105/joss.09088 <https://doi.org/10.21105/joss.09088>`_.
 
 Here is the recommended citation in BibTeX format:
 
 .. code-block:: latex
 
-   @misc{danis2025tmmaxhighperformancemodelingmultilayer,
-         title={TMMax: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX}, 
-         author={Bahrem Serhat Danis and Esra Zayim},
-         year={2025},
-         eprint={2507.11341},
-         archivePrefix={arXiv},
-         primaryClass={physics.comp-ph},
-         url={https://arxiv.org/abs/2507.11341}, 
+   @article{tmmax,
+         doi = {10.21105/joss.09088},
+         url = {https://doi.org/10.21105/joss.09088},
+         year = {2025}, publisher = {The Open Journal},
+         volume = {10}, number = {114}, pages = {9088},
+         author = {Danis, Bahrem Serhat and Zayim, Esra},
+         title = {TMMax: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX},
+         journal = {Journal of Open Source Software}
    }

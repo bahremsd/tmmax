@@ -1,0 +1,3 @@
+tmm==0.2.0
+PyMoosh==4.0.1
+mpmath==1.4.1

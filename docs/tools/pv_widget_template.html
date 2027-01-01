@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { --ink: #1b1f24; --soft: #5b6570; --line: #cfd6dd; --page: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e8ecf0; --soft: #a4afb9; --line: #414a54; --page: #16191d; } }
+  body { margin: 0; padding: 8px; font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: var(--page); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  input[type=range] { flex: 1 1 220px; min-height: 32px; accent-color: #1f6f6b; }
+  output { min-width: 7em; font-variant-numeric: tabular-nums; }
+  .current { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: var(--soft); font-size: 13px; }
+  .key { display: inline-flex; align-items: center; gap: 6px; }
+  .key i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  p { margin: 6px 0 0; color: var(--soft); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <label for="x" id="name"></label>
+  <input id="x" type="range" min="0" step="1">
+  <output id="value" for="x"></output>
+  <span class="current" id="jsc"></span>
+</div>
+<svg id="chart" viewBox="0 0 720 340" role="img" aria-labelledby="name"></svg>
+<div class="row" id="legend"></div>
+<p id="about"></p>
+<script>
+const D = __DATA__;
+const COLORS = {"R": "#8a97a3", "parasitic": "#d98e32", "absorber": "#1f6f6b", "T": "#7fb2d6"};
+const NS = "http://www.w3.org/2000/svg", L = 52, R = 22, T = 12, B = 44, W = 720, H = 340;
+const el = (tag, set, text) => { const e = document.createElementNS(NS, tag); for (const k in set) e.setAttribute(k, set[k]); if (text !== undefined) e.textContent = text; return e; };
+const chart = document.getElementById("chart"), slider = document.getElementById("x");
+const wl = D.wavelength_nm, px = w => L + (w - wl[0]) / (wl[wl.length - 1] - wl[0]) * (W - L - R), py = v => T + (1 - v) * (H - T - B);
+const areas = D.series.map(s => chart.appendChild(el("path", {fill: COLORS[s.id]})));
+for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+  chart.appendChild(el("line", {x1: L, x2: W - R, y1: py(v), y2: py(v), stroke: "var(--line)", "stroke-width": 0.7}));
+  chart.appendChild(el("text", {x: L - 8, y: py(v) + 4, "text-anchor": "end"}, (100 * v).toFixed(0)));
+}
+for (let w = Math.ceil(wl[0] / 100) * 100; w <= wl[wl.length - 1]; w += 100) chart.appendChild(el("text", {x: px(w), y: H - B + 18, "text-anchor": "middle"}, w));
+chart.appendChild(el("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle"}, "wavelength (nm)"));
+chart.appendChild(el("text", {x: 14, y: (T + H - B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T + H - B) / 2})`}, "share of the light (%)"));
+const legend = document.getElementById("legend");
+for (const s of D.series) {
+  const k = document.createElement("span"), i = document.createElement("i");
+  k.className = "key"; i.style.background = COLORS[s.id]; k.append(i, s.label); legend.append(k);
+}
+document.getElementById("name").textContent = D.x_label;
+document.getElementById("about").textContent = `Computed in advance with tmmax ${D.meta.tmmax}; ${D.meta.stack}; ${D.meta.spectrum}.`;
+function show() {
+  const i = +slider.value, rows = D.data[i];
+  let low = wl.map(() => 0);
+  rows.forEach((row, k) => {
+    const high = low.map((v, j) => v + row[j]);
+    areas[k].setAttribute("d", "M" + high.map((v, j) => `${px(wl[j]).toFixed(1)} ${py(Math.min(v, 1)).toFixed(1)}`).join("L") + "L" + low.map((v, j) => `${px(wl[j]).toFixed(1)} ${py(Math.min(v, 1)).toFixed(1)}`).reverse().join("L") + "Z");
+    low = high;
+  });
+  document.getElementById("value").textContent = `${D.x[i]} ${D.x_unit}`;
+  document.getElementById("jsc").textContent = `${D.jsc[i].toFixed(2)} ${D.jsc_unit}`;
+}
+slider.max = D.x.length - 1;
+slider.value = D.start;
+slider.addEventListener("input", show);
+show();
+</script>
+</body>
+</html>

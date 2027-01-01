@@ -1,0 +1,45 @@
+name: Bug report
+description: Wrong numbers, a crash, a NaN or a slowdown
+title: "[Bug]: "
+labels: ["type:bug", "needs-reproducer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The details below let a maintainer reproduce the
+        problem without a round trip.
+  - type: textarea
+    id: versions
+    attributes:
+      label: "Output of: python -c 'import tmmax; tmmax.show_versions()'"
+      description: |
+        Paste the complete output. The install path may contain your user name;
+        you may redact it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: script
+    attributes:
+      label: Minimal script to reproduce
+      description: A short, self-contained script that shows the problem.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: |
+        Numbers, shapes and dtypes. Include the reference or analytic value when
+        you have one.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback or log
+      render: text
+    validations:
+      required: false

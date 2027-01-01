@@ -1,0 +1,10 @@
+{
+  "code": "PyMoosh",
+  "version": "4.0.1",
+  "licence": "MIT",
+  "function": "anisotropic.coefficients_ani",
+  "numpy": "2.6.0",
+  "python": "3.13.18",
+  "sha256_arrays": "b97fee2714e94121526ddf3b1752930610e0d2015ebcdc22fae550b9523fd695",
+  "command": "python tests/advanced/make_refs.py"
+}

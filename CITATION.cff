@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "tmmax: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX"
+message: "If you use this software, please cite the preferred-citation (JOSS article)."
+type: software
+authors:
+  - family-names: Danis
+    given-names: Bahrem Serhat
+    email: bdanis23@ku.edu.tr
+version: "2.0.0"
+date-released: 2027-01-02
+license: MIT
+repository-code: "https://github.com/bahremsd/tmmax"
+url: "https://github.com/bahremsd/tmmax"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.17361546
+    description: "Zenodo archive record for tmmax"
+preferred-citation:
+  type: article
+  title: "tmmax: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX"
+  authors:
+    - family-names: Danis
+      given-names: Bahrem Serhat
+  doi: 10.21105/joss.09088
+  journal: "Journal of Open Source Software"
+  year: 2025

@@ -1,0 +1,10 @@
+{
+  "case_id": "cross_qw_n6",
+  "code": "tmm 0.2.0",
+  "content_sha256": "c184f14f186eaabcafb017cdd7d3322a99ff0b224f9f8eccae08733b46a4d198",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 9a81ba7e0848b132830b12e87a22a5bda1f3f94e",
+  "numpy": "2.5.3"
+}

@@ -1,0 +1,58 @@
+name: Material request
+description: Ask for a material to be added to the built-in database
+title: "[Material]: "
+labels: ["materials"]
+body:
+  - type: input
+    id: material_name
+    attributes:
+      label: Material name
+      description: The name and chemical formula you want to use in tmmax.
+    validations:
+      required: true
+  - type: dropdown
+    id: form
+    attributes:
+      label: Material form
+      options:
+        - bulk
+        - film
+    validations:
+      required: true
+  - type: input
+    id: wavelength_range
+    attributes:
+      label: Wavelength range
+      description: The range and the units you need, for example 300-1700 nm.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (DOI)
+      description: The DOI or citation of the data source.
+    validations:
+      required: true
+  - type: input
+    id: refractiveindex_path
+    attributes:
+      label: refractiveindex.info path
+      description: The shelf, book and page path when the data comes from that database.
+    validations:
+      required: false
+  - type: input
+    id: licence
+    attributes:
+      label: Data licence
+      description: The licence of the source data and any redistribution restriction.
+    validations:
+      required: true
+  - type: dropdown
+    id: attach
+    attributes:
+      label: Can you attach the table?
+      options:
+        - "yes"
+        - "no"
+    validations:
+      required: true

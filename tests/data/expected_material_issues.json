@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "material": "CdS",
+      "check": "k_negative",
+      "severity": "info"
+    },
+    {
+      "material": "ITO",
+      "check": "dtype",
+      "severity": "info"
+    },
+    {
+      "material": "ITO",
+      "check": "csv_header",
+      "severity": "info"
+    },
+    {
+      "material": "ALON",
+      "check": "jump",
+      "severity": "warning",
+      "from_um": 0.24,
+      "to_um": 0.34
+    },
+    {
+      "material": "HfO2",
+      "check": "jump",
+      "severity": "warning",
+      "from_um": 16.415,
+      "to_um": 16.773
+    },
+    {
+      "material": "SiO",
+      "check": "jump",
+      "severity": "warning",
+      "from_um": 9.76,
+      "to_um": 10.02
+    },
+    {
+      "material": "Te",
+      "check": "jump",
+      "severity": "warning",
+      "from_um": 2,
+      "to_um": 6
+    },
+    {
+      "material": "Kischkat_SiO2",
+      "check": "jump",
+      "severity": "info",
+      "from_um": 8.99281,
+      "to_um": 9.29368
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "overflow_midabs_ge",
+  "code": "tmm 0.2.0",
+  "content_sha256": "3d4b83f1c34e2d99da5b1a2d3dad67d368fe65234fee75345119997db0c9ac59",
+  "created": "2026-11-13",
+  "dtype": "float64",
+  "generator": "tools/make_reference_overflow.py",
+  "git_head": "ddf499bfbb5242297217339a014165d2ae966a8f",
+  "numpy": "2.5.3",
+  "tmmax_file": "C:\\Users\\bahre\\Desktop\\TMMax\\tmmax\\tmmax\\__init__.py"
+}

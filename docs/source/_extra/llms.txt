@@ -1,0 +1,54 @@
+# tmmax
+
+> tmmax is a Python library for the optics of planar thin films: reflectance, transmittance, absorptance, phase and fields of multilayer stacks with the transfer matrix method in JAX. It is differentiable, runs on CPU and GPU, and contains refractive index data and tools for coating design, fitting, solar cells, colour, ellipsometry and more.
+
+Things that are easy to get wrong:
+
+- Use `tmmax.make_stack` and `tmmax.spectrum` for new code. `tmmax.tmm.tmm` is the older interface; it still works and returns only `(R, T)`.
+- Lengths and wavelengths are in metres, angles in radians. `tmmax.units` has `nm`, `um` and `deg`.
+- The index is `n + 1j * k`, and `k > 0` absorbs.
+- N layers need N + 2 media: the first and the last medium are half-spaces without a thickness.
+- Results have the shape `(n_angles, n_wavelengths)`. Pass whole arrays instead of writing loops.
+- JAX uses single precision unless `jax.config.update("jax_enable_x64", True)` runs first.
+
+An installed package prints its guide with `tmmax guide`, and `tmmax guide api --find WORD` searches all functions.
+
+## Guide for coding agents
+
+- [Everything in one file](https://tmmax.readthedocs.io/en/latest/llms-full.txt): the files below joined, about 50,000 tokens
+- [SKILL.md](https://raw.githubusercontent.com/bahremsd/tmmax/master/tmmax/.agents/skills/tmmax/SKILL.md): rules, the pattern for every task, checks; read this first
+- [Recipes](https://raw.githubusercontent.com/bahremsd/tmmax/master/tmmax/.agents/skills/tmmax/references/recipes.md): tested scripts for design, fits, solar cells, colour, tolerances and more
+- [Materials](https://raw.githubusercontent.com/bahremsd/tmmax/master/tmmax/.agents/skills/tmmax/references/materials.md): names, own data, dispersion formulas, mixtures, refractiveindex.info
+- [Table of materials](https://raw.githubusercontent.com/bahremsd/tmmax/master/tmmax/.agents/skills/tmmax/references/material_table.md): range, index at 550 nm and warnings
+- [All public names](https://raw.githubusercontent.com/bahremsd/tmmax/master/tmmax/.agents/skills/tmmax/references/api.md): one line per function with its arguments
+
+## Documentation
+
+- [Installation](https://tmmax.readthedocs.io/en/latest/installation.html): from PyPI or from the source
+- [Which interface should I use?](https://tmmax.readthedocs.io/en/latest/user_guide/which_api.html): `make_stack` or the older `tmm`
+- [Stacks and spectra](https://tmmax.readthedocs.io/en/latest/user_guide/new_api.html): the main interface
+- [Units and conventions](https://tmmax.readthedocs.io/en/latest/user_guide/conventions.html): signs, shapes, polarization
+- [Materials](https://tmmax.readthedocs.io/en/latest/user_guide/materials.html): what a medium can be
+- [Feature status](https://tmmax.readthedocs.io/en/latest/user_guide/feature_status.html): what exists and how stable it is
+- [API reference](https://tmmax.readthedocs.io/en/latest/api/index.html): every function with its arguments
+- [Known issues](https://tmmax.readthedocs.io/en/latest/known_issues.html): wrong results of old versions, among them 1.1.4 from PyPI
+
+## Applications
+
+- [Coating design](https://tmmax.readthedocs.io/en/latest/user_guide/design.html): targets, refinement, needle synthesis
+- [Fitting](https://tmmax.readthedocs.io/en/latest/user_guide/fitting.html): thickness, n and k with uncertainties
+- [Ellipsometry](https://tmmax.readthedocs.io/en/latest/user_guide/ellipsometry.html): Psi and Delta
+- [Fields](https://tmmax.readthedocs.io/en/latest/user_guide/fields.html): intensity and absorption inside the layers
+- [Solar cells](https://tmmax.readthedocs.io/en/latest/user_guide/pv.html): currents and losses
+- [Colour](https://tmmax.readthedocs.io/en/latest/user_guide/color.html): CIE and sRGB colours of coatings
+- [Production errors](https://tmmax.readthedocs.io/en/latest/user_guide/manufacturing.html): tolerances, yield, monitoring
+- [Short pulses](https://tmmax.readthedocs.io/en/latest/user_guide/ultrafast.html): GD, GDD and dispersive mirrors
+- [Real instruments](https://tmmax.readthedocs.io/en/latest/user_guide/measurement.html): cones, slits, polarizers
+- [Large scans](https://tmmax.readthedocs.io/en/latest/user_guide/batches.html): thousands of stacks in one call
+
+## Optional
+
+- [Examples](https://tmmax.readthedocs.io/en/latest/examples/index.html): notebooks
+- [Coming from another code](https://tmmax.readthedocs.io/en/latest/migration/index.html): Byrnes tmm, tmm_fast, PyMoosh
+- [Theory](https://tmmax.readthedocs.io/en/latest/user_guide/theory.html): the equations
+- [Source code](https://github.com/bahremsd/tmmax): `AGENTS.md` there is for changes to the library

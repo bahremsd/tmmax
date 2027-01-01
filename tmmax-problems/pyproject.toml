@@ -1,0 +1,21 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "tmmax-problems"
+authors = [{name = "Bahrem Serhat Danis", email = "bdanis23@ku.edu.tr"}]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dynamic = ["version", "description"]
+dependencies = ["tmmax>=2.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "tmm==0.2.0", "scipy>=1.15.1"]
+
+[tool.flit.module]
+name = "tmmax_problems"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,10 @@
+{
+  "case_id": "incoh_layout10_p",
+  "code": "tmm 0.2.0",
+  "content_sha256": "8fb10cd3bb12986d2fea00eeeee8998b4d2f8b4a89df8c0e71740d8ca0702697",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 13fcc90e6651efc96aea9af0ca84389f94016590",
+  "numpy": "2.5.3"
+}

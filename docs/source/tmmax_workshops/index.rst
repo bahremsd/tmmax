@@ -1,5 +1,5 @@
 TMMax Workshops
-==========
+===============
 
 .. toctree::
    :maxdepth: 2

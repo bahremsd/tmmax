@@ -1,0 +1,10 @@
+{
+  "case_id": "grazing_f32_s",
+  "code": "tmm 0.2.0",
+  "content_sha256": "2652e336c3ac694844e11a5a0d3aaf6203f82e65aee625d64562e7177b64d602",
+  "created": "2026-11-12",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 2c2b75f19b6fd9af915b16eb40ff18bc99772a50",
+  "numpy": "2.5.3"
+}

@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.0
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+        exclude: ^(tests/golden/|tmmax/nk_data/|docs/source/_static/)
+      - id: trailing-whitespace
+        exclude: ^(tests/golden/|tmmax/nk_data/|docs/source/_static/)
+      - id: check-added-large-files
+        args: [--maxkb=1024]

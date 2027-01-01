@@ -1,0 +1,94 @@
+module,name,strategy,change,issue
+tmmax.analysis,generate_random_deviated_thicknesses,F,none,
+tmmax.analysis,thickness_sensitivity,F,none,
+tmmax.analysis,tmm,W,"adds method=, incoherent= and out_of_range=; the default path is unchanged",CORE-10
+tmmax.angle,compute_layer_angles,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,compute_layer_angles_p_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,compute_layer_angles_s_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,is_forward_if_bigger_than_eps_p_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,is_forward_if_bigger_than_eps_s_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,is_forward_if_smaller_than_eps_p_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,is_forward_if_smaller_than_eps_s_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,is_propagating_wave_p_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,is_propagating_wave_s_pol,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,return_unchanged_theta,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,update_theta_arr_incoming,F,branch fix for total reflection and gain,FIX-02
+tmmax.angle,update_theta_arr_outgoing,F,branch fix for total reflection and gain,FIX-02
+tmmax.cascaded_matmul,coh_cascaded_matrix_multiplication,F,dtype follows the inputs; no NaN for opaque layers,FIX-01
+tmmax.cascaded_matmul,coh_matmul,F,dtype follows the inputs; no NaN for opaque layers,FIX-01
+tmmax.cascaded_matmul,compute_first_layer_matrix_coherent,F,dtype follows the inputs; no NaN for opaque layers,FIX-01
+tmmax.cascaded_matmul,compute_first_layer_matrix_incoherent,F,dtype follows the inputs; no NaN for opaque layers,FIX-01
+tmmax.cascaded_matmul,incoh_cascaded_matrix_multiplication,F,dtype follows the inputs; no NaN for opaque layers,FIX-01
+tmmax.cascaded_matmul,incoh_matmul,F,dtype follows the inputs; no NaN for opaque layers,FIX-01
+tmmax.compat.tmm,coh_tmm,W,computed by the new core; all result keys,COMPAT-02
+tmmax.compat.tmm,coh_tmm_reverse,W,computed by the new core; all result keys,COMPAT-02
+tmmax.compat.tmm,inc_tmm,W,computed by the new core; all result keys,COMPAT-02
+tmmax.compat.tmm,unpolarized_RT,W,computed by the new core; all result keys,COMPAT-02
+tmmax.data,add_material_to_nk_database,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,calculate_chromatic_dispersion,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,clear_table_cache,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,common_wavelength_band,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,create_data,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,create_nk_list,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,get_max_absorption_wavelength,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,interpolate_1d,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,interpolate_nk,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,load_nk_data_csv,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,load_nk_data_numpy,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,material_distribution_to_set,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,prepare_material_data,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,repeat_last_element,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.data,visualize_material_properties,F,"cached tables, stable material order; also finds the named materials",PERF-01
+tmmax.fresnel,fresnel_p,F,none,
+tmmax.fresnel,fresnel_s,F,none,
+tmmax.materials.range_check,check_range,F,none,
+tmmax.materials.range_check,common_wavelength_range,F,none,
+tmmax.plots,plot_layer_distribution,W,draws with tmmax.plot; same picture,PLOT-02
+tmmax.plots,plot_material_and_thicknesses,W,draws with tmmax.plot; same picture,PLOT-02
+tmmax.reflect_transmit,calculate_reflectance_from_coeff,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,calculate_transmittace_from_coeff,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,calculate_transmittace_from_coeff_p_pol,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,calculate_transmittace_from_coeff_s_pol,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,coh_cascaded_matrix_multiplication,A,the function of tmmax.cascaded_matmul,INFRA-04
+tmmax.reflect_transmit,compute_coh_r_t_magnitudes_incoh_film,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,compute_incoh_r_t_magnitudes_incoh_film,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,compute_r_t_magnitudes_incoh,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,compute_rt,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,compute_rt_at_interface_p,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,compute_rt_at_interface_s,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,fresnel_p,A,the function of tmmax.fresnel,INFRA-04
+tmmax.reflect_transmit,fresnel_s,A,the function of tmmax.fresnel,INFRA-04
+tmmax.reflect_transmit,polarization_based_rt_selection,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,vectorized_rt_p_pol,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.reflect_transmit,vectorized_rt_s_pol,F,"unused copies removed, names stay importable",INFRA-04
+tmmax.tmm,calculate_reflectance_from_coeff,A,the function of tmmax.reflect_transmit,INFRA-04
+tmmax.tmm,calculate_transmittace_from_coeff,A,the function of tmmax.reflect_transmit,INFRA-04
+tmmax.tmm,coh_cascaded_matrix_multiplication,A,the function of tmmax.cascaded_matmul,INFRA-04
+tmmax.tmm,compute_first_layer_matrix_coherent,A,the function of tmmax.cascaded_matmul,INFRA-04
+tmmax.tmm,compute_first_layer_matrix_incoherent,A,the function of tmmax.cascaded_matmul,INFRA-04
+tmmax.tmm,compute_inc_layer_pass,A,the function of tmmax.wavevector,INFRA-04
+tmmax.tmm,compute_kz,A,the function of tmmax.wavevector,INFRA-04
+tmmax.tmm,compute_layer_angles,A,the function of tmmax.angle,INFRA-04
+tmmax.tmm,compute_r_t_magnitudes_incoh,A,the function of tmmax.reflect_transmit,INFRA-04
+tmmax.tmm,compute_rt,A,the function of tmmax.reflect_transmit,INFRA-04
+tmmax.tmm,create_data,A,the function of tmmax.data,INFRA-04
+tmmax.tmm,create_nk_list,A,the function of tmmax.data,INFRA-04
+tmmax.tmm,find_coh_and_incoh_indices,W,built in plain Python; same integers,INC-01
+tmmax.tmm,incoh_cascaded_matrix_multiplication,A,the function of tmmax.cascaded_matmul,INFRA-04
+tmmax.tmm,material_distribution_to_set,A,the function of tmmax.data,INFRA-04
+tmmax.tmm,tmm,W,"adds method=, incoherent= and out_of_range=; the default path is unchanged",CORE-10
+tmmax.tmm,tmm_coh,F,index and opacity fixes only,FIX-03
+tmmax.tmm,tmm_coh_single_wl_angle_point,F,index and opacity fixes only,FIX-03
+tmmax.tmm,tmm_coh_single_wl_angle_point_jit,A,jax.jit of the frozen function,INFRA-04
+tmmax.tmm,tmm_incoh_single_wl_angle_point,F,index and opacity fixes only,FIX-03
+tmmax.tmm,vectorized_coh_tmm,F,index and opacity fixes only,FIX-03
+tmmax.tmm,vectorized_incoh_tmm,F,index and opacity fixes only,FIX-03
+tmmax.wavevector,compute_inc_layer_pass,F,none,
+tmmax.wavevector,compute_kz,F,none,
+tmmax,__version__,F,constant,
+tmmax,description,F,constant,
+tmmax,nk_data_dir,F,constant,
+tmmax,show_versions,F,constant,
+tmmax.angle,EPSILON,F,constant,
+tmmax.compat.tmm,ByrnesResult,F,constant,
+tmmax.data,nk_data_dir,F,constant,

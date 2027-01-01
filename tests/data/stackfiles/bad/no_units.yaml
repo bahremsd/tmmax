@@ -1,0 +1,5 @@
+tmmax_stack: 1
+incident: Air
+layers: []
+exit: Air
+sweep: {wavelength: 500}

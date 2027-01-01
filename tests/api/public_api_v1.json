@@ -1,0 +1,1969 @@
+{
+ "attributes": {
+  "tmmax": [
+   "__version__",
+   "description",
+   "nk_data_dir",
+   "show_versions"
+  ],
+  "tmmax.angle": [
+   "EPSILON"
+  ],
+  "tmmax.compat.tmm": [
+   "ByrnesResult"
+  ],
+  "tmmax.data": [
+   "nk_data_dir"
+  ]
+ },
+ "baseline": "dc4b904",
+ "errors": {
+  "tmmax.tmm.tmm": [
+   [
+    "TypeError",
+    "material_list must be a list of material names"
+   ],
+   [
+    "ValueError",
+    "material_list cannot be empty"
+   ],
+   [
+    "TypeError",
+    "all elements of material_list must be strings"
+   ],
+   [
+    "TypeError",
+    "thickness_list must be a jax array"
+   ],
+   [
+    "ValueError",
+    "thickness_list length must match material_list length minus two"
+   ],
+   [
+    "ValueError",
+    "all thickness values must be positive and nonzero"
+   ],
+   [
+    "TypeError",
+    "wavelength_arr must be a jax array"
+   ],
+   [
+    "ValueError",
+    "wavelength values must be positive"
+   ],
+   [
+    "TypeError",
+    "angle_of_incidences must be a jax array"
+   ],
+   [
+    "ValueError",
+    "angles of incidence must be between 0 degree and 90 degree"
+   ],
+   [
+    "TypeError",
+    "coherency_list must be a jnp.ndarray"
+   ],
+   [
+    "ValueError",
+    "coherency list must have the same length as thickness list"
+   ],
+   [
+    "ValueError",
+    "coherency_list can only contain 0 and 1"
+   ],
+   [
+    "ValueError",
+    "polarization must be s or p"
+   ]
+  ]
+ },
+ "modules": {
+  "tmmax.analysis": {
+   "generate_random_deviated_thicknesses": {
+    "defined_in": "tmmax.analysis",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "key"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thicknesses"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_deviation_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "sensitivity_analysis_sample_num"
+     }
+    ]
+   },
+   "thickness_sensitivity": {
+    "defined_in": "tmmax.analysis",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_deviation_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength_arr"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidences"
+     },
+     {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_list"
+     },
+     {
+      "default": "'s'",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     },
+     {
+      "default": "20",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "sensitivity_analysis_sample_num"
+     },
+     {
+      "default": "1903",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "seed"
+     }
+    ]
+   },
+   "tmm": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength_arr"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidences"
+     },
+     {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_list"
+     },
+     {
+      "default": "'s'",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   }
+  },
+  "tmmax.angle": {
+   "compute_layer_angles": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidence"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "compute_layer_angles_p_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidence"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     }
+    ]
+   },
+   "compute_layer_angles_s_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidence"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     }
+    ]
+   },
+   "is_forward_if_bigger_than_eps_p_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta"
+     }
+    ]
+   },
+   "is_forward_if_bigger_than_eps_s_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta"
+     }
+    ]
+   },
+   "is_forward_if_smaller_than_eps_p_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta"
+     }
+    ]
+   },
+   "is_forward_if_smaller_than_eps_s_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta"
+     }
+    ]
+   },
+   "is_propagating_wave_p_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta"
+     }
+    ]
+   },
+   "is_propagating_wave_s_pol": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta"
+     }
+    ]
+   },
+   "return_unchanged_theta": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta_array"
+     }
+    ]
+   },
+   "update_theta_arr_incoming": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta_array"
+     }
+    ]
+   },
+   "update_theta_arr_outgoing": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta_array"
+     }
+    ]
+   }
+  },
+  "tmmax.cascaded_matmul": {
+   "coh_cascaded_matrix_multiplication": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "phases"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rts"
+     }
+    ]
+   },
+   "coh_matmul": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "carry"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "phase_r_t"
+     }
+    ]
+   },
+   "compute_first_layer_matrix_coherent": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t"
+     }
+    ]
+   },
+   "compute_first_layer_matrix_incoherent": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r_backward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t_backward"
+     }
+    ]
+   },
+   "incoh_cascaded_matrix_multiplication": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "forward_magnitudes"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "backward_magnitudes"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_passes"
+     }
+    ]
+   },
+   "incoh_matmul": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "carry"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "pass_rf_tf_rb_tb"
+     }
+    ]
+   }
+  },
+  "tmmax.compat.tmm": {
+   "coh_tmm": {
+    "defined_in": "tmmax.compat.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "pol"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "d_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "th_0"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "lam_vac"
+     }
+    ]
+   },
+   "coh_tmm_reverse": {
+    "defined_in": "tmmax.compat.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "pol"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "d_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "th_0"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "lam_vac"
+     }
+    ]
+   },
+   "inc_tmm": {
+    "defined_in": "tmmax.compat.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "pol"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "d_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "c_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "th_0"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "lam_vac"
+     }
+    ]
+   },
+   "unpolarized_RT": {
+    "defined_in": "tmmax.compat.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "d_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "th_0"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "lam_vac"
+     }
+    ]
+   }
+  },
+  "tmmax.data": {
+   "add_material_to_nk_database": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength_arr"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "refractive_index_arr"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "extinction_coeff_arr"
+     },
+     {
+      "default": "''",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_name"
+     }
+    ]
+   },
+   "calculate_chromatic_dispersion": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_name"
+     }
+    ]
+   },
+   "clear_table_cache": {
+    "defined_in": "tmmax.data",
+    "params": []
+   },
+   "common_wavelength_band": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_list"
+     }
+    ]
+   },
+   "create_data": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_set"
+     }
+    ]
+   },
+   "create_nk_list": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength"
+     }
+    ]
+   },
+   "get_max_absorption_wavelength": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_name"
+     }
+    ]
+   },
+   "interpolate_1d": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "x"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "y"
+     }
+    ]
+   },
+   "interpolate_nk": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_name"
+     },
+     {
+      "default": "'linear'",
+      "kind": "KEYWORD_ONLY",
+      "name": "out_of_range"
+     }
+    ]
+   },
+   "load_nk_data_csv": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": "''",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_name"
+     }
+    ]
+   },
+   "load_nk_data_numpy": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": "''",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_name"
+     }
+    ]
+   },
+   "material_distribution_to_set": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     }
+    ]
+   },
+   "prepare_material_data": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data_container"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "num_of_materials"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "max_dim"
+     }
+    ]
+   },
+   "repeat_last_element": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "array"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "repeat"
+     }
+    ]
+   },
+   "visualize_material_properties": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": "''",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_name"
+     },
+     {
+      "default": "False",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "logX"
+     },
+     {
+      "default": "False",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "logY"
+     },
+     {
+      "default": "False",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "eV"
+     },
+     {
+      "default": "False",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "savefig"
+     },
+     {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "save_path"
+     }
+    ]
+   }
+  },
+  "tmmax.fresnel": {
+   "fresnel_p": {
+    "defined_in": "tmmax.fresnel",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_theta"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_theta"
+     }
+    ]
+   },
+   "fresnel_s": {
+    "defined_in": "tmmax.fresnel",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_theta"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_theta"
+     }
+    ]
+   }
+  },
+  "tmmax.materials.range_check": {
+   "check_range": {
+    "defined_in": "tmmax.materials.range_check",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "names"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "table_ranges_m"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength_m"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "policy"
+     }
+    ]
+   },
+   "common_wavelength_range": {
+    "defined_in": "tmmax.materials.range_check",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "materials"
+     },
+     {
+      "default": "'m'",
+      "kind": "KEYWORD_ONLY",
+      "name": "unit"
+     }
+    ]
+   }
+  },
+  "tmmax.plots": {
+   "plot_layer_distribution": {
+    "defined_in": "tmmax.plots",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "_thicknesses"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "_distribution"
+     },
+     {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "filename"
+     }
+    ]
+   },
+   "plot_material_and_thicknesses": {
+    "defined_in": "tmmax.plots",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "_thicknesses"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "_material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "_material_set"
+     },
+     {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "filename"
+     }
+    ]
+   }
+  },
+  "tmmax.reflect_transmit": {
+   "calculate_reflectance_from_coeff": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r"
+     }
+    ]
+   },
+   "calculate_transmittace_from_coeff": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_last_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_last_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "calculate_transmittace_from_coeff_p_pol": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_last_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_last_layer_of_slab"
+     }
+    ]
+   },
+   "calculate_transmittace_from_coeff_s_pol": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_last_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_last_layer_of_slab"
+     }
+    ]
+   },
+   "coh_cascaded_matrix_multiplication": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "phases"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rts"
+     }
+    ]
+   },
+   "compute_coh_r_t_magnitudes_incoh_film": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_index"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherent_layer_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rts"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_phases"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "compute_incoh_r_t_magnitudes_incoh_film": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_index"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rts"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "compute_r_t_magnitudes_incoh": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherent_layer_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rts"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_phases"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "compute_rt": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "compute_rt_at_interface_p": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_idx"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_angles_stack"
+     }
+    ]
+   },
+   "compute_rt_at_interface_s": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_idx"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_angles_stack"
+     }
+    ]
+   },
+   "fresnel_p": {
+    "defined_in": "tmmax.fresnel",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_theta"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_theta"
+     }
+    ]
+   },
+   "fresnel_s": {
+    "defined_in": "tmmax.fresnel",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_n"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "first_layer_theta"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "second_layer_theta"
+     }
+    ]
+   },
+   "polarization_based_rt_selection": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_angles_stack"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "vectorized_rt_p_pol": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": []
+   },
+   "vectorized_rt_s_pol": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": []
+   }
+  },
+  "tmmax.tmm": {
+   "calculate_reflectance_from_coeff": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r"
+     }
+    ]
+   },
+   "calculate_transmittace_from_coeff": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_first_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_last_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_last_layer_of_slab"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "coh_cascaded_matrix_multiplication": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "phases"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rts"
+     }
+    ]
+   },
+   "compute_first_layer_matrix_coherent": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t"
+     }
+    ]
+   },
+   "compute_first_layer_matrix_incoherent": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "r_backward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t_backward"
+     }
+    ]
+   },
+   "compute_inc_layer_pass": {
+    "defined_in": "tmmax.wavevector",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "incoherent_layer_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_phases"
+     }
+    ]
+   },
+   "compute_kz": {
+    "defined_in": "tmmax.wavevector",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength"
+     }
+    ]
+   },
+   "compute_layer_angles": {
+    "defined_in": "tmmax.angle",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidence"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "compute_r_t_magnitudes_incoh": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherent_layer_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rts"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_phases"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "compute_rt": {
+    "defined_in": "tmmax.reflect_transmit",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "create_data": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_set"
+     }
+    ]
+   },
+   "create_nk_list": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength"
+     }
+    ]
+   },
+   "find_coh_and_incoh_indices": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_list"
+     }
+    ]
+   },
+   "incoh_cascaded_matrix_multiplication": {
+    "defined_in": "tmmax.cascaded_matmul",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "forward_magnitudes"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "backward_magnitudes"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_passes"
+     }
+    ]
+   },
+   "material_distribution_to_set": {
+    "defined_in": "tmmax.data",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     }
+    ]
+   },
+   "tmm": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength_arr"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidences"
+     },
+     {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_list"
+     },
+     {
+      "default": "'s'",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     },
+     {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "incoherent"
+     },
+     {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "out_of_range"
+     }
+    ]
+   },
+   "tmm_coh": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength_arr"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidences"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "tmm_coh_single_wl_angle_point": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidence"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "tmm_coh_single_wl_angle_point_jit": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidence"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "tmm_incoh_single_wl_angle_point": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherent_layer_indices_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "incoherent_layer_indices_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_indices_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherent_layer_indices_backward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_indices_backward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidence"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "vectorized_coh_tmm": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelengths"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidences"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   },
+   "vectorized_incoh_tmm": {
+    "defined_in": "tmmax.tmm",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "material_distribution"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "thickness_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherent_layer_indices_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "incoherent_layer_indices_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_indices_forward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherent_layer_indices_backward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coherency_indices_backward"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelengths"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angle_of_incidences"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "polarization"
+     }
+    ]
+   }
+  },
+  "tmmax.wavevector": {
+   "compute_inc_layer_pass": {
+    "defined_in": "tmmax.wavevector",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "incoherent_layer_indices"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "layer_phases"
+     }
+    ]
+   },
+   "compute_kz": {
+    "defined_in": "tmmax.wavevector",
+    "params": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "nk_list"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "angles"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "wavelength"
+     }
+    ]
+   }
+  }
+ },
+ "planned_relaxations": [
+  {
+   "changelog": "Added: tmm() accepts NumPy arrays and lists for thickness, wavelength and angle inputs",
+   "id": "API-02",
+   "what": "accept NumPy arrays and lists for thickness_list, wavelength_arr and angle_of_incidences of tmm()"
+  }
+ ],
+ "returns": {
+  "tmmax.tmm.tmm": {
+   "container": "tuple",
+   "dtype": "float32",
+   "len": 2,
+   "shape": "(3, 2)"
+  },
+  "tmmax.tmm.tmm_coh": {
+   "container": "tuple",
+   "dtype": "float32",
+   "len": 2,
+   "shape": "(3, 2)"
+  },
+  "tmmax.tmm.vectorized_coh_tmm": {
+   "container": "tuple",
+   "dtype": "float32",
+   "len": 2,
+   "shape": "(3, 2)"
+  }
+ },
+ "schema": 1
+}

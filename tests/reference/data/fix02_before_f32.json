@@ -1,0 +1,12 @@
+{
+  "base_sha": "8d330fc56ffc51a1c70d1f3e1890f330386b90f7",
+  "command": "review/FIX-02/record_before.py --worktree C:/Users/bahre/AppData/Local/Temp/tmmax-base --mode f32 --out tests/reference/data/fix02_before_f32.npz",
+  "created": "2026-11-11T19:34:59Z",
+  "generator": "review/FIX-02/record_before.py",
+  "jax": "0.12.0.1",
+  "jaxlib": "0.12.0.1",
+  "mode": "f32",
+  "numpy": "2.5.3",
+  "seed": 20261111,
+  "x64": false
+}

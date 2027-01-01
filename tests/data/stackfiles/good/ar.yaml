@@ -1,0 +1,12 @@
+tmmax_stack: 1
+name: AR coating on glass
+units: {length: nm, wavelength: nm, angle: deg}
+incident: Air
+layers:
+  - {material: MgF2_Dodge1984_o, thickness: 99.6}
+  - {material: 1.52, thickness: 1.0e+6, incoherent: true}
+exit: Air
+sweep:
+  wavelength: {start: 400, stop: 800, num: 5}
+  angle: [0, 30, 60]
+  polarization: [s, p]

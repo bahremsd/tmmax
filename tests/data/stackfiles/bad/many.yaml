@@ -1,0 +1,9 @@
+tmmax_stack: 1
+units: {length: mm, wavelength: nm, angle: deg}
+incident: Air
+layers:
+  - {material: SiO2, thickness: -5, incoherent: 1}
+  - {material: true, thickness: 10}
+exit: Air
+sweep: {wavelength: {start: 400, stop: 800, num: 2.5}, polarization: x}
+outputs: [Q]

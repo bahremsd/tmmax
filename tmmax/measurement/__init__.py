@@ -1,0 +1,88 @@
+"""Layer 4: what an instrument does to an ideal spectrum. Everything here is a weighted sum of powers."""
+
+from .bandwidth import (
+    SpectralQuadrature,
+    bandwidth_average,
+    expand_wavelengths,
+    reduce_bandwidth,
+    slit_quadrature,
+)
+from .cone import (
+    AngleQuadrature,
+    biconical,
+    cone_average,
+    cone_quadrature,
+    diffuse_quadrature,
+    gaussian_beam_quadrature,
+    half_angle_from_fnumber,
+    quad_angles,
+)
+from .model import (
+    Measurement,
+    PolarizationState,
+    camera_cone,
+    check_measurement,
+    collimated,
+    hemispherical,
+    measure,
+    measurement_cost,
+    microscope,
+    spectrophotometer,
+    sphere_d8,
+    stack_forward,
+)
+from .partial import (
+    PartialSpec,
+    phase_averaged_spectrum,
+    spread_from_bandwidth,
+    spread_from_roughness,
+    suggest_n_nodes,
+)
+from .polarization import (
+    degree_from_ratio,
+    mix_polpair,
+    partially_polarized,
+    polarization_weights,
+    unpolarized,
+)
+from .quadrature import angle_average, weighted_average
+
+__all__ = [
+    "AngleQuadrature",
+    "Measurement",
+    "PartialSpec",
+    "PolarizationState",
+    "SpectralQuadrature",
+    "angle_average",
+    "bandwidth_average",
+    "biconical",
+    "camera_cone",
+    "check_measurement",
+    "collimated",
+    "cone_average",
+    "cone_quadrature",
+    "degree_from_ratio",
+    "diffuse_quadrature",
+    "expand_wavelengths",
+    "gaussian_beam_quadrature",
+    "half_angle_from_fnumber",
+    "hemispherical",
+    "measure",
+    "measurement_cost",
+    "microscope",
+    "mix_polpair",
+    "partially_polarized",
+    "phase_averaged_spectrum",
+    "polarization_weights",
+    "quad_angles",
+    "reduce_bandwidth",
+    "slit_quadrature",
+    "spectrophotometer",
+    "sphere_d8",
+    "spread_from_bandwidth",
+    "spread_from_roughness",
+    "stack_forward",
+    "suggest_n_nodes",
+    "unpolarized",
+    "weighted_average",
+]

@@ -1,2 +1,3 @@
 include tmmax/nk_data/csv/*.csv
 include tmmax/nk_data/numpy/*.npy
+include tmmax/nk_data/provenance.json

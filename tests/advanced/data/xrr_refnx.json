@@ -1,0 +1,10 @@
+{
+  "code": "refnx",
+  "version": "0.1.68",
+  "licence": "BSD-3-Clause",
+  "function": "reflect.abeles",
+  "numpy": "2.6.0",
+  "python": "3.13.18",
+  "sha256_arrays": "536840c0c89c928fc5a58220ed03240d809ac707d1aa83cc492d0a7e5805ee41",
+  "command": "python tests/advanced/make_refs.py"
+}

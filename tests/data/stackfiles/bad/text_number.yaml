@@ -1,0 +1,7 @@
+tmmax_stack: 1
+units: {length: nm, wavelength: nm, angle: deg}
+incident: Air
+layers:
+  - {material: SiO2, thickness: 1e6}
+exit: Air
+sweep: {wavelength: 500}

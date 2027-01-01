@@ -1,0 +1,10 @@
+{
+  "case_id": "tir_grid_caf2_s",
+  "code": "tmm 0.2.0",
+  "content_sha256": "6aa5bee09e8268363b37bb8c25ff4ad96e63bbeba53ca90bea59dddba0d85c5c",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 2aa976e7becd15ce3c49a1349a0cc4b50e865c5e",
+  "numpy": "2.5.3"
+}

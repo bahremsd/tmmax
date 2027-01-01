@@ -1,0 +1,394 @@
+name: ci
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAX_PLATFORMS: cpu
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install the package and the lint tools
+        run: python -m pip install . --group lint
+      - name: Lint and check the format with ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Check the package layers with import-linter
+        run: lint-imports
+      - name: Check the types with mypy
+        run: mypy tmmax
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install package and test dependencies
+        run: python -m pip install ".[test]"
+      - name: Print JAX version
+        run: python -c "import jax, jaxlib, numpy; print('jax', jax.__version__, 'jaxlib', jaxlib.__version__, 'numpy', numpy.__version__)"
+      - name: Test (fast)
+        run: >-
+          python -m pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -m "not slow and not golden_exact and not network and not notebooks and not gpu"
+          --cov=tmmax
+          --cov-report=term
+      - name: Test (slow, scheduled only)
+        if: >-
+          matrix.python-version == '3.13' &&
+          (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: >-
+          python -m pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -m slow
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  notebooks:
+    name: notebooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TMMAX_DOCS_FAST: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install the package with the notebook runner
+        run: python -m pip install ".[test,docs]" nbmake
+      - name: Print the imported tmmax path (must be site-packages, not the checkout)
+        working-directory: ${{ runner.temp }}
+        run: python -c "import tmmax; print('tmmax import path:', tmmax.__file__)"
+      - name: Execute the example and workshop notebooks (small grids)
+        run: >-
+          pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -q
+          --nbmake
+          --nbmake-timeout=600
+          --no-cov
+          -p no:cacheprovider
+          docs/source/examples
+          docs/source/tmmax_workshops
+          docs/source/migration
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  oldest-deps:
+    name: oldest-deps
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+      - name: Install the lowest direct dependencies
+        run: |
+          uv venv --python 3.11
+          . .venv/bin/activate
+          uv pip install --resolution lowest-direct ".[test]"
+      - name: Print JAX version
+        run: |
+          . .venv/bin/activate
+          python -c "import jax; print('jax', jax.__version__)"
+      - name: Test (fast)
+        run: |
+          . .venv/bin/activate
+          python -m pytest -o addopts="" --strict-markers --import-mode=importlib -m "not slow and not golden_exact and not network and not notebooks and not gpu"
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  x64:
+    name: x64
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JAX_ENABLE_X64: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install package and test dependencies
+        run: python -m pip install ".[test]"
+      - name: Print JAX version
+        run: python -c "import jax, jaxlib, numpy; print('jax', jax.__version__, 'jaxlib', jaxlib.__version__, 'numpy', numpy.__version__)"
+      - name: Test (golden, reference and transforms)
+        run: >-
+          python -m pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -m "golden or reference or property or jax_transforms"
+      - name: Test (slow, scheduled only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: >-
+          python -m pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -m slow
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  accuracy:
+    name: accuracy (weekly)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # ci.yml already runs weekly (Monday 06:00); this job runs only then and on
+    # a manual dispatch. It never commits and never continues on error.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install package and test dependencies
+        run: python -m pip install ".[test]"
+      - name: Resolve the committed results directory
+        run: |
+          echo "RESULTS_DIR=$(python -c 'import sys; sys.path.insert(0, "benchmarks/accuracy"); import report; print(report.RESULTS_DIR.as_posix())')" >> "$GITHUB_ENV"
+      - name: Accuracy, float32
+        run: >-
+          python benchmarks/accuracy/run_accuracy.py
+          --expect-version "$(python -c 'import tmmax; print(tmmax.__version__)')"
+          --max-layers 200 --out "$RUNNER_TEMP/acc_f32.json"
+      - name: Accuracy, x64
+        env:
+          JAX_ENABLE_X64: "1"
+        run: >-
+          python benchmarks/accuracy/run_accuracy.py
+          --expect-version "$(python -c 'import tmmax; print(tmmax.__version__)')"
+          --max-layers 200 --out "$RUNNER_TEMP/acc_x64.json"
+      - name: Fail on more than 3x the committed error
+        run: >-
+          python benchmarks/accuracy/report.py
+          "$RUNNER_TEMP/acc_f32.json" "$RUNNER_TEMP/acc_x64.json"
+          --check-against "$RESULTS_DIR" --factor 3 --max-layers 200
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  sdist:
+    name: sdist
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Build, and install the wheel
+        run: |
+          python -m pip install build
+          python -m build
+          python -m pip install "$(ls dist/*.whl)[test]"
+      - name: Test from the unpacked source archive against the installed wheel
+        run: |
+          mkdir "$RUNNER_TEMP/sdist"
+          tar xzf dist/*.tar.gz -C "$RUNNER_TEMP/sdist" --strip-components 1
+          cd "$RUNNER_TEMP/sdist"
+          rm -r tmmax
+          test -f CHANGELOG.md -a -f CITATION.cff -a -f LICENSE
+          python -m pytest -o addopts="" --strict-markers --import-mode=importlib -m smoke
+      - name: Test the design problems (tmmax-problems)
+        run: |
+          python -m pip install "./tmmax-problems[test]"
+          python -m pytest tmmax-problems/tests
+
+  golden-exact:
+    name: golden-exact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the recorded JAX versions
+        run: python -m pip install -r tests/golden/jax-pin.txt
+      - name: Install the package with the pins enforced
+        run: python -m pip install -c tests/golden/jax-pin.txt ".[test]"
+      - name: Verify the installed versions equal the pin file
+        run: |
+          python - <<'PY'
+          import pathlib
+          import sys
+
+          pins = {}
+          for line in pathlib.Path("tests/golden/jax-pin.txt").read_text(encoding="utf-8").splitlines():
+              line = line.split("#", 1)[0].strip()
+              if not line:
+                  continue
+              name, _, version = line.partition("==")
+              pins[name.strip()] = version.strip()
+
+          import jax
+          import jaxlib
+          import numpy
+
+          installed = {"jax": jax.__version__, "jaxlib": jaxlib.__version__, "numpy": numpy.__version__}
+          moved = {name: (pins[name], installed.get(name)) for name in pins if installed.get(name) != pins[name]}
+          print("pins:", pins)
+          print("installed:", installed)
+          if moved:
+              print("error: installed versions differ from tests/golden/jax-pin.txt:", moved, file=sys.stderr)
+              sys.exit(1)
+          PY
+      - name: Golden exact tests
+        run: >-
+          python -m pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -m golden_exact
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  smoke-macos:
+    name: smoke-macos
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install package and test dependencies
+        run: python -m pip install ".[test]"
+      - name: Print JAX version
+        run: python -c "import jax, jaxlib, numpy; print('jax', jax.__version__, 'jaxlib', jaxlib.__version__, 'numpy', numpy.__version__)"
+      - name: Smoke tests
+        run: >-
+          python -m pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -m smoke
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  smoke-windows:
+    name: smoke-windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install package and test dependencies
+        run: python -m pip install ".[test]"
+      - name: Print JAX version
+        run: python -c "import jax, jaxlib, numpy; print('jax', jax.__version__, 'jaxlib', jaxlib.__version__, 'numpy', numpy.__version__)"
+      - name: Smoke tests
+        run: >-
+          python -m pytest
+          -o addopts=""
+          --strict-markers
+          --import-mode=importlib
+          -m smoke
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  wheel:
+    name: wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Build the wheel
+        run: |
+          python -m pip install build twine check-wheel-contents
+          python -m build --wheel
+      - name: Check the metadata with twine
+        run: twine check dist/*
+      - name: Check the wheel contents with check-wheel-contents
+        run: check-wheel-contents dist
+      - name: Build a fresh venv and test the installed wheel from outside the repo
+        run: python tools/ci/check_wheel.py dist --tests tests
+      - name: No stray files written into the tree
+        run: test -z "$(git status --porcelain)"
+
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install documentation dependencies
+        run: python -m pip install ".[docs]"
+      - name: Install pandoc (nbsphinx executes the notebooks)
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Build the documentation
+        run: sphinx-build -W --keep-going -b html docs/source docs/_build

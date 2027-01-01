@@ -1,0 +1,64 @@
+name: Accuracy report
+description: A result disagrees with a reference calculation or measurement
+title: "[Accuracy]: "
+labels: ["type:bug", "needs-reproducer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when tmmax returns a number that is wrong rather than when
+        the code crashes. A reference with its version is what makes the report
+        actionable.
+  - type: textarea
+    id: stack
+    attributes:
+      label: Layer stack
+      description: Materials, thicknesses and the incident and exit media.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: grid
+    attributes:
+      label: Wavelengths and angles
+      description: The wavelength range or list and the angles of incidence.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference code and its version
+      description: |
+        Name the independent reference (for example Byrnes tmm 0.2.0, a published
+        table or a measurement) and its version.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: reference_numbers
+    attributes:
+      label: Reference numbers
+      description: The reference R and T (or psi/delta) at one or more points.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: x64
+    attributes:
+      label: x64 mode
+      description: Was JAX_ENABLE_X64 set when you saw the disagreement?
+      options:
+        - "off (default float32)"
+        - "on (float64)"
+        - "both give the same wrong number"
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: "Output of: python -c 'import tmmax; tmmax.show_versions()'"
+      description: Paste the complete output. The install path may be redacted.
+      render: text
+    validations:
+      required: true

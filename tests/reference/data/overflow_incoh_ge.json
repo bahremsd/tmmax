@@ -1,0 +1,11 @@
+{
+  "case_id": "overflow_incoh_ge",
+  "code": "tmm 0.2.0",
+  "content_sha256": "fc077dfe0a125a0c0e4164ebe7745c6aad0ff8cfc1a7179ec76f1c10c6fb31d9",
+  "created": "2026-11-13",
+  "dtype": "float64",
+  "generator": "tools/make_reference_overflow.py",
+  "git_head": "ddf499bfbb5242297217339a014165d2ae966a8f",
+  "numpy": "2.5.3",
+  "tmmax_file": "C:\\Users\\bahre\\Desktop\\TMMax\\tmmax\\tmmax\\__init__.py"
+}

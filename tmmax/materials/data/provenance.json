@@ -1,0 +1,1182 @@
+{
+ "Ag_Jiang2016": {
+  "source": "Y. Jiang, S. Pillai, M. A. Green. Realistic silver optical constants for plasmonics. Sci. Rep. 6, 30605 (2016) (See supplementary materials)",
+  "doi": "https://doi.org/10.1038/srep30605",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Ag/nk/Jiang.yml",
+  "licence": "CC0-1.0",
+  "method": "Improved dataset representative of overlayer-protected, freshly deposited and annealed Ag films on silicon-nitride and glass. Room temperature.",
+  "table_range_um": [
+   0.3,
+   2.0
+  ],
+  "n_points": 1701,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "21e513ad758c333b2676d53583df9c92e94184e3d6c453777d320858a0d869d1",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Ag",
+   "Jiang",
+   "main/Ag/nk/Jiang.yml",
+   "4a7b6f4efa46c192fc7e5d42811d5fe7ca69e37f64825ea81cd1b5f7b327d783",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal",
+   "pv"
+  ]
+ },
+ "Ag_JohnsonChristy1972": {
+  "source": "P. B. Johnson and R. W. Christy. Optical constants of the noble metals. Phys. Rev. B 6, 4370-4379 (1972)",
+  "doi": "https://doi.org/10.1103/PhysRevB.6.4370",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Ag/nk/Johnson.yml",
+  "licence": "CC0-1.0",
+  "method": "Room temperature",
+  "table_range_um": [
+   0.1879,
+   1.937
+  ],
+  "n_points": 49,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "8bd42799ac69dc32031fd074a89758bb2fc089b2c2b49bcf6401ca92dadce29a",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Ag",
+   "Johnson",
+   "main/Ag/nk/Johnson.yml",
+   "8c79d5e2529e4d3a51e1502b42f2e96e63b3cb49e1036c66b86eb9dbdd0c65a5",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal",
+   "pv"
+  ]
+ },
+ "Al_McPeak2015": {
+  "source": "K. M. McPeak, S. V. Jayanti, S. J. P. Kress, S. Meyer, S. Iotti, A. Rossinelli, D. J. Norris. Plasmonic films can easily be better: Rules and recipes. ACS Photonics 2, 326-333 (2015)",
+  "doi": "https://doi.org/10.1021/ph5004237",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Al/nk/McPeak.yml",
+  "licence": "CC0-1.0",
+  "method": "Thermally evaporated Al at 150 Å/s, template stripped from Si wafer",
+  "table_range_um": [
+   0.15,
+   1.7
+  ],
+  "n_points": 297,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "21e30184e606d2391a2633402b1937bff4459584bee2ff17aae0efccdcb478ed",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Al",
+   "McPeak",
+   "main/Al/nk/McPeak.yml",
+   "4cc03719aeee3f9c9ea2ecd78affeb3212fbd19a60988d228b59d4f78245a7ec",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal",
+   "pv"
+  ]
+ },
+ "Au_JohnsonChristy1972": {
+  "source": "P. B. Johnson and R. W. Christy. Optical constants of the noble metals. Phys. Rev. B 6, 4370-4379 (1972)",
+  "doi": "https://doi.org/10.1103/PhysRevB.6.4370",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Au/nk/Johnson.yml",
+  "licence": "CC0-1.0",
+  "method": "Room temperature",
+  "table_range_um": [
+   0.1879,
+   1.937
+  ],
+  "n_points": 49,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "00f81588011877323768267ab943c918f33f96fbf5aa7b9112b2e62cae3dea31",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Au",
+   "Johnson",
+   "main/Au/nk/Johnson.yml",
+   "9f4bdab6bd49f7c6a1c48b5fb5482c7448caf4b6de39594a34ecd66dcf592774",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal",
+   "pv"
+  ]
+ },
+ "Au_Olmon2012_evap": {
+  "source": "R. L. Olmon, B. Slovick, T. W. Johnson, D. Shelton, S.-H. Oh, G. D. Boreman, M. B. Raschke. Optical dielectric function of gold. Phys. Rev. B 86, 235147 (2012) (See Supplemental Material)",
+  "doi": "https://doi.org/10.1103/PhysRevB.86.235147",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Au/nk/Olmon-ev.yml",
+  "licence": "CC0-1.0",
+  "method": "Evaporated gold",
+  "table_range_um": [
+   0.3,
+   24.93
+  ],
+  "n_points": 448,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "4b707cc0a3bb2a7937acc8e64bbd2e9520bf97967d4a23249d37da5c177366da",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Au",
+   "Olmon-ev",
+   "main/Au/nk/Olmon-ev.yml",
+   "be778621e6491fc4e2db6eee400fb329d44ada2b987f7bfd2e219c83fe32a338",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal",
+   "pv"
+  ]
+ },
+ "Cr_JohnsonChristy1974": {
+  "source": "P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+  "doi": "https://doi.org/10.1103/PhysRevB.9.5056",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Cr/nk/Johnson.yml",
+  "licence": "CC0-1.0",
+  "method": "Room temperature",
+  "table_range_um": [
+   0.188,
+   1.937
+  ],
+  "n_points": 49,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "76b8c384be344bcd2ceeb581b21f9c6a48df0262820828e340ae748c0be073b4",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Cr",
+   "Johnson",
+   "main/Cr/nk/Johnson.yml",
+   "756f5c6be6c19c46dc3fb1580db069aafef1bb3b914293e141d7fc4b738ee5e4",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal"
+  ]
+ },
+ "Cu_McPeak2015": {
+  "source": "K. M. McPeak, S. V. Jayanti, S. J. P. Kress, S. Meyer, S. Iotti, A. Rossinelli, D. J. Norris. Plasmonic films can easily be better: Rules and recipes. ACS Photonics 2, 326-333 (2015)",
+  "doi": "https://doi.org/10.1021/ph5004237",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Cu/nk/McPeak.yml",
+  "licence": "CC0-1.0",
+  "method": "Thermally evaporated Cu at 35 Å/s with base pressure of 3e-8 Torr, template stripped from Si wafer",
+  "table_range_um": [
+   0.3,
+   1.7
+  ],
+  "n_points": 141,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "cd27683dbadd1a75a08c87c6b8fc466fd7a88ca52d041245da1d85a439d48610",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Cu",
+   "McPeak",
+   "main/Cu/nk/McPeak.yml",
+   "b088b10b7871a831d4217d68c36c5783ab015d1cf7f59b8c0814c1b8c6758e0e",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal"
+  ]
+ },
+ "Ge_Nunley2016": {
+  "source": "T. N. Nunley, N. S. Fernando, N. Samarasingha, J. M. Moya, C. M. Nelson, A. A. Medina, S. Zollner. Optical constants of germanium and thermally grown germanium dioxide from 0.5 to 6.6 eV via a multi-sample ellipsometry investigation. J. Vac. Sci. Technol. B 34, 061205 (2016) (See supplemental materials)",
+  "doi": "https://doi.org/10.1116/1.4963075",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Ge/nk/Nunley.yml",
+  "licence": "CC0-1.0",
+  "method": "300 K",
+  "table_range_um": [
+   0.1879,
+   2.48
+  ],
+  "n_points": 611,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "d19dc734483378edd3e2ac4402e647bd57472ccfd22d010646ac2c35438a34d8",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Ge",
+   "Nunley",
+   "main/Ge/nk/Nunley.yml",
+   "66dccd2ba3b1ad91abbc6322766086a1d60039f927fcd6816213bf13df7d5997",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "semiconductor"
+  ]
+ },
+ "H2O_Hale1973": {
+  "source": "G. M. Hale and M. R. Querry. Optical constants of water in the 200-nm to 200-µm wavelength region. Appl. Opt. 12, 555-563 (1973) See also Segelstein 1981 for more recent data from the same group.",
+  "doi": "https://doi.org/10.1364/AO.12.000555",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/H2O/nk/Hale.yml",
+  "licence": "CC0-1.0",
+  "method": "Liquid water (H2O) at 25 °C",
+  "table_range_um": [
+   0.2,
+   200.0
+  ],
+  "n_points": 169,
+  "dtype": "float64",
+  "temperature_K": 298.0,
+  "sha256_npy": "af47c9df14796db0259a585481624a1994bbb68ae4145182955924769ae3cc98",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "H2O",
+   "Hale",
+   "main/H2O/nk/Hale.yml",
+   "df1af6b4352c3378cf81b149ac2280de30d80e2941d147786d5e7cd5044a8847",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "liquid"
+  ]
+ },
+ "HfO2_evap_Franta2015": {
+  "source": "D. Franta, D. Nečas, I. Ohlídal. Universal dispersion model for characterization of optical thin films over wide spectral range: Application to hafnia. Appl. Opt. 54, 9108–9119 (2015) (Numerical data kindly provided by Daniel Franta)",
+  "doi": "https://doi.org/10.1364/AO.54.009108",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/HfO2/nk/Franta.yml",
+  "licence": "CC0-1.0",
+  "method": "Film HfO2; Deposited by e-beam evaporation on c-Si; 112.7 nm thick film with an amorphous (very fine polycrystalline) structure; Heterogenous data processing combining ellipsometric and spectrophotometric measurements; Room temperature.",
+  "table_range_um": [
+   0.114773,
+   125.124
+  ],
+  "n_points": 2431,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "7e786fb1f9e35eafdbcf7da9c27edc8caae717ee019de0766470827a25ed9ba4",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "HfO2",
+   "Franta",
+   "main/HfO2/nk/Franta.yml",
+   "c25668633b10018ed2a6162f745de9744ec50b50b9c0052f2927e86e49fee92a",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film"
+  ]
+ },
+ "ITO_Moerland2016": {
+  "source": "R. J. Moerland and J. P. Hoogenboom. Subnanometer-accuracy optical distance ruler based on fluorescence quenching by transparent conductors. Optica 3, 112-117 (2016) (See Supplementary materials. Numerical data kindly provided by Robert Moerland)",
+  "doi": "https://doi.org/10.1364/OPTICA.3.000112",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/other/mixed crystals/In2O3-SnO2/nk/Moerland.yml",
+  "licence": "CC0-1.0",
+  "method": "17 nm ITO film on D263M glass substrate. Purchased from Optics Balzers. Surface roughness (1 sigma) = 0.4 nm. Variable angle spectroscopic ellipsometry data + normal-incidence transmittance data fitted over the 400 to 900 nm range.",
+  "table_range_um": [
+   0.401047791,
+   0.99996106
+  ],
+  "n_points": 381,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "f6a7da8886189f04226926b5eb26f0b3627f82eba81d450b8427855fca6649c2",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "other",
+   "In2O3-SnO2",
+   "Moerland",
+   "other/mixed crystals/In2O3-SnO2/nk/Moerland.yml",
+   "c3686d95a15a76ffd3f6ec2cea13a52837dd41f273ff1ac6eba7d9062c710953",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "conductor"
+  ]
+ },
+ "MAPbI3_Ball2015": {
+  "source": "J. M. Ball, S. D. Stranks, M. T. Hörantner, S. Hüttner, W. Zhang, E. J. W. Crossland, I. Ramirez, M. Riede, M. B. Johnston, R. H. Friend, H. J. Snaith. Optical properties and limiting photocurrent of thin-film perovskite solar cells. Energy Environ. Sci 8, 602-609 (2015) (See Supplementary materials)",
+  "doi": "https://doi.org/10.1039/C4EE03224A",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/other/perovskite/CH3NH3PbI3/nk/Ball.yml",
+  "licence": "CC0-1.0",
+  "method": "",
+  "table_range_um": [
+   0.301,
+   0.899
+  ],
+  "n_points": 599,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "7fbae42366a4b3913d5472c3cb274af7d1ab22fa7259dccaa16580cd3fe8bcaf",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "other",
+   "CH3NH3PbI3",
+   "Ball",
+   "other/perovskite/CH3NH3PbI3/nk/Ball.yml",
+   "8f6c704df1c39b419a96e9eb2ae6238e9b16568cf517e583f849a3d9cd176de1",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "absorber",
+   "perovskite"
+  ]
+ },
+ "MAPbI3_Leguy2015": {
+  "source": "A. M. A. Leguy, Y. Hu, M. Campoy-Quiles, M. I. Alonso, O. J. Weber, P. Azarhoosh, M. van Schilfgaarde, M. T. Weller, T Bein, J. Nelson, P. Docampo, P. R. F. Barnes. Reversible hydration of CH3NH3PbI3 in films, single crystals, and solar cells. Chem. Matter. 27, 3397-3407 (2015)",
+  "doi": "https://doi.org/10.1021/acs.chemmater.5b00660",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/other/perovskite/CH3NH3PbI3/nk/Leguy.yml",
+  "licence": "CC0-1.0",
+  "method": "Single crystal CH3NH3PbI3; orientation unknown; room temperature; critical point model used for fit, 249 nm - 789 nm - fit not reliable for sub-bandgap region - see reference",
+  "table_range_um": [
+   0.249,
+   0.789
+  ],
+  "n_points": 541,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "7edf0918644c47328229b4b3f674d1e3640b82b1e62941625f44316e7fec8b82",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "other",
+   "CH3NH3PbI3",
+   "Leguy",
+   "other/perovskite/CH3NH3PbI3/nk/Leguy.yml",
+   "1ff02f60a0912137fce22320130b1585975d08b830e332a0d6173c2844ab8517",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "absorber",
+   "perovskite"
+  ]
+ },
+ "MAPbI3_Phillips2015": {
+  "source": "L. J. Phillips, A. M. Rashed, R. E. Treharne, J. Kay, P. Yates, I. Mitrovic, A. Weerakkody, S. Hall, K. Durose. Dispersion relation data for methylammonium lead triiodide perovskite deposited on a (100) silicon wafer using a two-step vapour-phase reaction process. Data in Brief 5, 926-928 (2015)",
+  "doi": "https://doi.org/10.1016/j.dib.2015.10.026",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/other/perovskite/CH3NH3PbI3/nk/Phillips.yml",
+  "licence": "CC0-1.0",
+  "method": "A MAPI film was deposited onto a silicon wafer using a two-step vapour reaction phase process and a variable-angle ellipsometer used to take amplitude and phase change measurements. The refractive index and extinction coefficient was extracted from a multi-oscillator model fit to the ellipsometry data, as a function of wavelength, from 300 to 1500 nm",
+  "table_range_um": [
+   0.300009583,
+   1.501320923
+  ],
+  "n_points": 586,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "b192d82ffda666792e594e125f514e1a6a10d756a1e4829508929d2ef0797fbc",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "other",
+   "CH3NH3PbI3",
+   "Phillips",
+   "other/perovskite/CH3NH3PbI3/nk/Phillips.yml",
+   "32a66c0ccf6e77efeafadd0ba11e1e563e1b23253b131d79404030d0efb427f2",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "absorber",
+   "perovskite"
+  ]
+ },
+ "MgF2_Dodge1984_e": {
+  "source": "M. J. Dodge. Refractive properties of magnesium fluoride. Appl. Opt. 23, 1980-1985 (1984)",
+  "doi": "https://doi.org/10.1364/AO.23.001980",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/MgF2/nk/Dodge-e.yml",
+  "licence": "CC0-1.0",
+  "method": "19 °C. Extraordinary ray (e).",
+  "table_range_um": [
+   0.2,
+   7.0
+  ],
+  "n_points": 2001,
+  "dtype": "float64",
+  "temperature_K": 292.0,
+  "sha256_npy": "80786e338a84fa1b7643059ede3ba54cf2c86557b6df2860a01364c46fdf05ed",
+  "flags": [
+   "k_missing",
+   "uniaxial_half"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "MgF2",
+   "Dodge-e",
+   "main/MgF2/nk/Dodge-e.yml",
+   "9a66241cb8fbf00bb9253fc3cd98263cfafdd7292eaf81204a3564ad572e5223",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "crystal"
+  ],
+  "sellmeier": {
+   "b": [
+    0.41344023,
+    0.50497499,
+    2.4904862
+   ],
+   "c_um2": [
+    0.0013573786484644,
+    0.0082376716650244,
+    565.107746280025
+   ],
+   "offset": 0.0
+  }
+ },
+ "MgF2_Dodge1984_o": {
+  "source": "M. J. Dodge. Refractive properties of magnesium fluoride. Appl. Opt. 23, 1980-1985 (1984)",
+  "doi": "https://doi.org/10.1364/AO.23.001980",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/MgF2/nk/Dodge-o.yml",
+  "licence": "CC0-1.0",
+  "method": "19 °C. Ordinary ray (o).",
+  "table_range_um": [
+   0.2,
+   7.0
+  ],
+  "n_points": 2001,
+  "dtype": "float64",
+  "temperature_K": 292.0,
+  "sha256_npy": "ed7d7847ea99bb9e2f35d2623ecb4fdbbddc2dd3121ecb29b2fa2466bb590ef7",
+  "flags": [
+   "k_missing",
+   "uniaxial_half"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "MgF2",
+   "Dodge-o",
+   "main/MgF2/nk/Dodge-o.yml",
+   "86f453a855b8eadc7890dc75674f43de1c31d700b375d3cdd81377b143865338",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "crystal"
+  ],
+  "sellmeier": {
+   "b": [
+    0.48755108,
+    0.39875031,
+    2.3120353
+   ],
+   "c_um2": [
+    0.0018821783974463998,
+    0.008951888471936401,
+    566.135591308816
+   ],
+   "offset": 0.0
+  }
+ },
+ "MoO3_Stelling2017": {
+  "source": "C. Stelling, C. R. Singh, M. Karg, T. A. F. König, M. Thelakkat, M. Retsch. Plasmonic nanomeshes: their ambivalent role as transparent electrodes in organic solar cells. Sci. Rep. 7, 42530 (2017) - see Supplementary materials (Numerical data kindly provided by Tobias König)",
+  "doi": "https://doi.org/10.1038/srep42530",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/MoO3/nk/Stelling.yml",
+  "licence": "CC0-1.0",
+  "method": "Isotropic MoO3> film.",
+  "table_range_um": [
+   0.30082,
+   0.89945
+  ],
+  "n_points": 735,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "b74ea0538446c8e102bcae561b97d7bbe126ac019d7f2444122d318e11db74c2",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "MoO3",
+   "Stelling",
+   "main/MoO3/nk/Stelling.yml",
+   "35948c8fa550028ffadff0b88b5a3983da25b2f618872f927f8a075b032d09bb",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "transport layer"
+  ]
+ },
+ "NBK7_Schott": {
+  "source": "SCHOTT Zemax catalog 2017-01-20b (obtained from http://www.schott.com) See also SCHOTT glass data sheets",
+  "doi": "",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/specs/schott/optical/N-BK7.yml",
+  "licence": "CC0-1.0",
+  "method": "step 0.5 available",
+  "table_range_um": [
+   0.3,
+   2.5
+  ],
+  "n_points": 2024,
+  "dtype": "float64",
+  "temperature_K": 293.0,
+  "sha256_npy": "b60fc0cf61caecdfb4b544bdb5ee3cede77864bcfa24c1fd5a6b3b94b80c9f79",
+  "flags": [
+   "sampled_from_formula"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "specs",
+   "optical",
+   "N-BK7",
+   "specs/schott/optical/N-BK7.yml",
+   "87da400af68251beaeb605a85fb949483fa082c609a5b1d78b4823cb9f4f65b8",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "glass",
+   "substrate"
+  ]
+ },
+ "Nb2O5_sputter_Lemarchand2013": {
+  "source": "F. Lemarchand, private communications (2013). Measurement method described in: L. Gao, F. Lemarchand, M. Lequime. Exploitation of multiple incidences spectrometric measurements for thin film reverse engineering. Opt. Express 20, 15734-15751 (2012)",
+  "doi": "https://doi.org/10.1364/OE.20.015734",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Nb2O5/nk/Lemarchand.yml",
+  "licence": "CC0-1.0",
+  "method": "500-nm monolayer deposited on BK7 substrate using the magnetron sputtering technique.",
+  "table_range_um": [
+   0.25,
+   2.5
+  ],
+  "n_points": 451,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "a498f63c419c81539dd5037a7784dac1f01bb6c4764a3b46168fe3ec04d25eba",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Nb2O5",
+   "Lemarchand",
+   "main/Nb2O5/nk/Lemarchand.yml",
+   "bfbfc050a324cb0c419c1ab572840ad6377f654e08d8a1c71ccc9e70200a6f5a",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film"
+  ]
+ },
+ "P3HTPCBM_Stelling2017": {
+  "source": "C. Stelling, C. R. Singh, M. Karg, T. A. F. König, M. Thelakkat, M. Retsch. Plasmonic nanomeshes: their ambivalent role as transparent electrodes in organic solar cells. Sci. Rep. 7, 42530 (2017) (See Supplementary information. Numerical data kindly provided by Tobias König)",
+  "doi": "https://doi.org/10.1038/srep42530",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/other/mixed organic/P3HT-PC61BM/nk/Stelling.yml",
+  "licence": "CC0-1.0",
+  "method": "Isotropic P3HT:PC61BM thin film (thickness 80 nm) on silicon substrate.",
+  "table_range_um": [
+   0.24718,
+   1.68492
+  ],
+  "n_points": 674,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "2a812c55b5d5dba680bbf0f42bae262ee16600ccdb26b7b718924ac1d9aa8b62",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "other",
+   "P3HT-PC61BM",
+   "Stelling",
+   "other/mixed organic/P3HT-PC61BM/nk/Stelling.yml",
+   "acc4cc545fa714ea3e4cc7efd3a377abf5fc3dd0048e70898174d8fd35df922b",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "absorber",
+   "organic"
+  ]
+ },
+ "Sapphire_Malitson1972_e": {
+  "source": "1) I. H. Malitson and M. J. Dodge. Refractive index and birefringence of synthetic sapphire. J. Opt. Soc. Am. 62, 1405 (1972) 2) M. J. Dodge. \"Refractive index\" in Handbook of Laser Science and Technology, Volume IV, Optical Materials: Part 2, CRC Press, Boca Raton, 1986, p. 30 * Ref. 1 is a talk abstract in a conference program; Ref. 2 provides a dispersion formula",
+  "doi": "",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Al2O3/nk/Malitson-e.yml",
+  "licence": "CC0-1.0",
+  "method": "Synthetic sapphire, Extraordinary ray (e), 20 °C",
+  "table_range_um": [
+   0.2,
+   5.0
+  ],
+  "n_points": 2001,
+  "dtype": "float64",
+  "temperature_K": 293.0,
+  "sha256_npy": "20b092c91f3629e5e5a5268e65000e52ba79d189ce4e94b54026ca600ebe65e4",
+  "flags": [
+   "k_missing",
+   "uniaxial_half"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Al2O3",
+   "Malitson-e",
+   "main/Al2O3/nk/Malitson-e.yml",
+   "d92e8619f7b4fde45947c8a6ca1529e2da4b6b3c36f9b9dbeb366408c2fa7f22",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "substrate",
+   "crystal"
+  ],
+  "sellmeier": {
+   "b": [
+    1.5039759,
+    0.55069141,
+    6.5927379
+   ],
+   "c_um2": [
+    0.005480263229440001,
+    0.014799428078409999,
+    402.89513977350396
+   ],
+   "offset": 0.0
+  }
+ },
+ "Sapphire_Malitson1972_o": {
+  "source": "1) I. H. Malitson and M. J. Dodge. Refractive index and birefringence of synthetic sapphire. J. Opt. Soc. Am. 62, 1405 (1972) 2) M. J. Dodge. \"Refractive index\" in Handbook of Laser Science and Technology, Volume IV, Optical Materials: Part 2, CRC Press, Boca Raton, 1986, p. 30 * Ref. 1 is a talk abstract in a conference program; Ref. 2 provides a dispersion formula",
+  "doi": "",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Al2O3/nk/Malitson-o.yml",
+  "licence": "CC0-1.0",
+  "method": "Synthetic sapphire, Ordinary ray (o), 20 °C",
+  "table_range_um": [
+   0.2,
+   5.0
+  ],
+  "n_points": 2001,
+  "dtype": "float64",
+  "temperature_K": 293.0,
+  "sha256_npy": "75cb4c763d3f45ecfc9b467545723f407bac61e3012cc0e23fd9ad26c2283beb",
+  "flags": [
+   "k_missing",
+   "uniaxial_half"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Al2O3",
+   "Malitson-o",
+   "main/Al2O3/nk/Malitson-o.yml",
+   "459f0cb41f105b9a01dc96a7d2eab0a71c5d43f7355fba3c4d3d6969fc76a41b",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "substrate",
+   "crystal"
+  ],
+  "sellmeier": {
+   "b": [
+    1.4313493,
+    0.65054713,
+    5.3414021
+   ],
+   "c_um2": [
+    0.005279926101609999,
+    0.014238264705640002,
+    325.017834119001
+   ],
+   "offset": 0.0
+  }
+ },
+ "Si3N4_Luke2015": {
+  "source": "K. Luke, Y. Okawachi, M. R. E. Lamont, A. L. Gaeta, M. Lipson. Broadband mid-infrared frequency comb generation in a Si3N4 microresonator. Opt. Lett. 40, 4823-4826 (2015)",
+  "doi": "https://doi.org/10.1364/OL.40.004823",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Si3N4/nk/Luke.yml",
+  "licence": "CC0-1.0",
+  "method": "340 nm Si3N4 on 3.1 μm of thermal SiO2 on silicon.",
+  "table_range_um": [
+   0.31,
+   5.504
+  ],
+  "n_points": 2001,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "31688854ce9b275883d27397e7bca92484598ed3433bd7fd72de2c1349097144",
+  "flags": [
+   "k_missing"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Si3N4",
+   "Luke",
+   "main/Si3N4/nk/Luke.yml",
+   "36afc6d0536f0ed184d052f2fc00da440ce7ef9eff8ca99cb52a5b86692fd1a3",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film"
+  ],
+  "sellmeier": {
+   "b": [
+    3.0249,
+    40314.0
+   ],
+   "c_um2": [
+    0.01831707800836,
+    1537208.1849640002
+   ],
+   "offset": 0.0
+  }
+ },
+ "SiN_PECVD_Vogt2015": {
+  "source": "M. R. Vogt. Development of physical models for the simulation of optical properties of solar cell modules, PhD. Thesis (2015)",
+  "doi": "",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Si3N4/nk/Vogt-1.yml",
+  "licence": "CC0-1.0",
+  "method": "105 nm thick silicon-nitride (SiN) film on a polished Si wafer. n = 1.91 @ 633 nm. Room temperature.",
+  "table_range_um": [
+   0.25,
+   1.7
+  ],
+  "n_points": 146,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "adc97f88ccf8deccf15156ba050eb83695fbf0ba9a46ed6fb0a114c74b8a4140",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Si3N4",
+   "Vogt-1",
+   "main/Si3N4/nk/Vogt-1.yml",
+   "7c5284bdcf04682a2872542f893b59994776f0840ebf6a92ceec20bbead8fa54",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film",
+   "pv"
+  ]
+ },
+ "SiO2_IBAD_Gao2013": {
+  "source": "L. Gao, F. Lemarchand, M. Lequime. Refractive index determination of SiO2 layer in the UV/Vis/NIR range: spectrophotometric reverse engineering on single and bi-layer designs. J. Europ. Opt. Soc. Rap. Public. 8, 13010 (2013) (Numerical data kindly provided by F. Lemarchand)",
+  "doi": "https://doi.org/10.2971/jeos.2013.13010",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/SiO2/nk/Gao.yml",
+  "licence": "CC0-1.0",
+  "method": "300-nm monolayer deposited on fused silica using the ion assistance electronic beam deposition technique.",
+  "table_range_um": [
+   0.252,
+   1.25
+  ],
+  "n_points": 500,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "1ddf00aedbcc5502da3446b53748539fd021974995dc3b59e8a478c933205041",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "SiO2",
+   "Gao",
+   "main/SiO2/nk/Gao.yml",
+   "18803e6bde85b356f22a8c090d3c1b3e4d9dbd06d235f9f389c04633f4699843",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film"
+  ]
+ },
+ "SiO2_Malitson1965": {
+  "source": "1) I. H. Malitson. Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208 (1965) 2) C. Z. Tan. Determination of refractive index of silica glass for infrared wavelengths by IR spectroscopy. J. Non-Cryst. Solids 223, 158-163 (1998) * Sellmeier formula is reported in Ref. 1 for the 0.21–3.71 μm wavelength range. Ref. 2 verifies the validity of the formula up",
+  "doi": "https://doi.org/10.1364/JOSA.55.001205",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/SiO2/nk/Malitson.yml",
+  "licence": "CC0-1.0",
+  "method": "Fused silica, 20 °C",
+  "table_range_um": [
+   0.21,
+   6.7
+  ],
+  "n_points": 2001,
+  "dtype": "float64",
+  "temperature_K": 293.0,
+  "sha256_npy": "6a1f3fef3eda3aad3af40ab6e2cc3de22ae2e822795d8cb89f9d60638ceb1789",
+  "flags": [
+   "k_missing"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "SiO2",
+   "Malitson",
+   "main/SiO2/nk/Malitson.yml",
+   "c587670f397241ecb93a1af3279d6fe7ed67888e587e399074b0eab729c92b52",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "glass",
+   "substrate",
+   "fused silica"
+  ],
+  "sellmeier": {
+   "b": [
+    0.6961663,
+    0.4079426,
+    0.8974794
+   ],
+   "c_um2": [
+    0.00467914825849,
+    0.013512063073959999,
+    97.93400253792099
+   ],
+   "offset": 0.0
+  }
+ },
+ "SiO2_sputter_Lemarchand2013": {
+  "source": "F. Lemarchand. private communications (2013). Measurement method described in: L. Gao, F. Lemarchand, M. Lequime. Exploitation of multiple incidences spectrometric measurements for thin film reverse engineering. Opt. Express 20, 15734-15751 (2012)",
+  "doi": "https://doi.org/10.1364/OE.20.015734",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/SiO2/nk/Lemarchand.yml",
+  "licence": "CC0-1.0",
+  "method": "580-nm monolayer deposited on BK7 substrate using the magnetron sputtering technique.",
+  "table_range_um": [
+   0.25,
+   2.5
+  ],
+  "n_points": 451,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "2f48d76a4205bebb1de61f4286163d85131fa18df30401c22878fce02faf66f3",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "SiO2",
+   "Lemarchand",
+   "main/SiO2/nk/Lemarchand.yml",
+   "ec3bf83d45f74c175cd2f61805cacfeb49c9bfd2803668398e23870c53956f90",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film"
+  ]
+ },
+ "Si_Green2008": {
+  "source": "M. A. Green. Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients. Sol. Energ. Mat. Sol. Cells 92, 1305–1310 (2008)",
+  "doi": "https://doi.org/10.1016/j.solmat.2008.06.009",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Si/nk/Green-2008.yml",
+  "licence": "CC0-1.0",
+  "method": "Combination of data sets enforcing KK consistency. 300 K (27 °C). k is for band-to-band absorption.",
+  "table_range_um": [
+   0.25,
+   1.45
+  ],
+  "n_points": 121,
+  "dtype": "float64",
+  "temperature_K": 300.0,
+  "sha256_npy": "c2ec9c24b7fa4f08906db349c81095a0357337a006f4750bcabe759b8d9dd4b5",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Si",
+   "Green-2008",
+   "main/Si/nk/Green-2008.yml",
+   "4b785ec47ca9a5ac71626dc90194115fba00575689a52c2baf1e78676c752ce4",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "semiconductor"
+  ]
+ },
+ "Si_Schinke2015": {
+  "source": "1) C. Schinke, P. C. Peest, J. Schmidt, R. Brendel, K. Bothe, M. R. Vogt, I. Kröger, S. Winter, A. Schirmacher, S. Lim, H. T. Nguyen, D. MacDonald. Uncertainty analysis for the coefficient of band-to-band absorption of crystalline silicon. AIP Advances 5, 67168 (2015) 2) M. R. Vogt. Development of physical models for the simulation of optical properties of solar cell modules. PhD. Thesis (2015)",
+  "doi": "https://doi.org/10.1063%2F1.4923379",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Si/nk/Schinke.yml",
+  "licence": "CC0-1.0",
+  "method": "Relative uncertainties of the absorption coefficient: 0.4% at 0.250 µm, 11% at 0.6 µm, 1.4% at 1 µm, 12% at 1.2 µm and 180% at 1.45 µm. Temperature: 295 K.",
+  "table_range_um": [
+   0.25,
+   1.45
+  ],
+  "n_points": 121,
+  "dtype": "float64",
+  "temperature_K": 295.0,
+  "sha256_npy": "50c63730cd7d668830ea88f179aa362ed3e0ed4cdc0255f2acacd18edf510e45",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Si",
+   "Schinke",
+   "main/Si/nk/Schinke.yml",
+   "24d4d9e669629b0d0f6ada5fb7ea332cf9199d5c928c74b1b524ca3974fbdcb3",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "semiconductor"
+  ]
+ },
+ "SodaLime_Rubin1985_clear": {
+  "source": "M. Rubin. Optical properties of soda lime silica glasses. Sol. Energy Mater. 12, 275-288 (1985)",
+  "doi": "https://doi.org/10.1016/0165-1633(85)90052-8",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/glass/misc/soda-lime/nk/Rubin-clear.yml",
+  "licence": "CC0-1.0",
+  "method": "Clear soda lime silica window glass",
+  "table_range_um": [
+   0.31,
+   4.6
+  ],
+  "n_points": 2105,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "64bb58da2ab98759a56e43a54c2f2d0b1b4480ee50f56294f2de7ee9442c8145",
+  "flags": [
+   "sampled_from_formula"
+  ],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "glass",
+   "soda-lime",
+   "Rubin-clear",
+   "glass/misc/soda-lime/nk/Rubin-clear.yml",
+   "73139b7cc4ed0af9d347d1ccaec2cc4719584f9e10dd7232d2f2bd8d97f62d73",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "glass",
+   "substrate",
+   "pv"
+  ]
+ },
+ "Ta2O5_IBAD_Gao2012": {
+  "source": "L. Gao, F. Lemarchand, M. Lequime. Exploitation of multiple incidences spectrometric measurements for thin film reverse engineering. Opt. Express 20, 15734-15751 (2012) (Numerical data kindly provided by F. Lemarchand)",
+  "doi": "https://doi.org/10.1364/OE.20.015734",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Ta2O5/nk/Gao.yml",
+  "licence": "CC0-1.0",
+  "method": "400-nm monolayer deposited on 160-µm BK7 substrate using the ion assistance electronic beam deposition technique.",
+  "table_range_um": [
+   0.35,
+   1.8
+  ],
+  "n_points": 726,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "55b70835c20ce2922b92b04c91a0b0c928a8e7b8d48064abfdbe43ae59974186",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Ta2O5",
+   "Gao",
+   "main/Ta2O5/nk/Gao.yml",
+   "269efa1797dc91c443cdea7df11b13e963277bdc104f5eb758fc6fa88df27409",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film"
+  ]
+ },
+ "Ta2O5_evap_Franta2015": {
+  "source": "D. Franta, D. Nečas, I. Ohlídal, A. Giglia. Dispersion model for optical thin films applicable in wide spectral range. Proc. SPIE 9628, 96281U (2015) (Numerical data kindly provided by Daniel Franta)",
+  "doi": "https://doi.org/10.1117/12.2190104",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Ta2O5/nk/Franta-2015.yml",
+  "licence": "CC0-1.0",
+  "method": "Film Ta2O5; Deposited by e-beam evaporation on c-Si; 208.4 nm thick film with an amorphous (very fine polycrystalline) structure; Heterogenous data processing combining ellipsometric and spectrophotometric measurements; Room temperature.",
+  "table_range_um": [
+   0.142017,
+   125.124
+  ],
+  "n_points": 590,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "1786ede32b28faee3ea70a6a57662ed560705f47c09077a53237c934111dccb9",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Ta2O5",
+   "Franta-2015",
+   "main/Ta2O5/nk/Franta-2015.yml",
+   "145d014ed3f740f7ee60b8331ff8f9694c8f10ba2289d78592f116d6211468ff",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film"
+  ]
+ },
+ "TiO2_ALD_Siefke2016": {
+  "source": "T. Siefke, S. Kroker, K. Pfeiffer, O. Puffky, K. Dietrich, D. Franta, I. Ohlídal, A. Szeghalmi, E.-B. Kley, A. Tünnermann. Materials pushing the application limits of wire grid polarizers further into the deep ultraviolet spectral range. Adv. Opt. Mater. 4, 1780–1786 (2016) (Numerical data kindly provided by Thomas Siefke)",
+  "doi": "https://doi.org/10.1002/adom.201600250",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/TiO2/nk/Siefke.yml",
+  "licence": "CC0-1.0",
+  "method": "Film: prepared by ALD, 350 nm TiO2. See Ratzsch et al. Nanotechnology 26, 024003 (2015). Measurement: ellipsometer Jobin Yvon UVISEL2 VUV: 1.5–8.7 eV; ellipsometer Jobin Yvon UVISEL: 0.6–6.5 eV; ellipsometer Woollam IRVASE: 300–6500 cm-1; spectrophotometer McPhersom VUVas 2000: 5.6–10.3 eV; spectrophotometer Perkin Elmer Lambda 1050: 0.5-6.7 eV; spectrophotometer Bruker Vertex 80v: 80-7500 cm-1. F",
+  "table_range_um": [
+   0.120181141,
+   125.1227623
+  ],
+  "n_points": 1208,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "4cde9116cbe1715132d02c53ea62c359d4117a66b234d02696b88685119aab17",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "TiO2",
+   "Siefke",
+   "main/TiO2/nk/Siefke.yml",
+   "9b03947949e54cd98f58a989bd031a5fddb1a36a9d9f7fd64d5ff2bd68c2885c",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "coating",
+   "film",
+   "pv"
+  ]
+ },
+ "Ti_JohnsonChristy1974": {
+  "source": "P. B. Johnson and R. W. Christy. Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd. Phys. Rev. B 9, 5056-5070 (1974)",
+  "doi": "https://doi.org/10.1103/PhysRevB.9.5056",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Ti/nk/Johnson.yml",
+  "licence": "CC0-1.0",
+  "method": "Room temperature",
+  "table_range_um": [
+   0.188,
+   1.937
+  ],
+  "n_points": 49,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "a616e7dca0a3e8a935a901b97cd881fc869837b2d41ca159520e5f545f072cc5",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Ti",
+   "Johnson",
+   "main/Ti/nk/Johnson.yml",
+   "99f8599b60e1dcd056ac6c18cd0c7fb401fd8218bfeaeba2be8c250580305328",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "metal"
+  ]
+ },
+ "ZnO_Stelling2017": {
+  "source": "C. Stelling, C. R. Singh, M. Karg, T. A. F. König, M. Thelakkat, M. Retsch. Plasmonic nanomeshes: their ambivalent role as transparent electrodes in organic solar cells. Sci. Rep. 7, 42530 (2017) - see Supplementary information (Numerical data kindly provided by Tobias König)",
+  "doi": "https://doi.org/10.1038/srep42530",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/ZnO/nk/Stelling.yml",
+  "licence": "CC0-1.0",
+  "method": "Isotropic ZnO thin film (thickness 40 nm) on silicon substrate.",
+  "table_range_um": [
+   0.30158,
+   1.68492
+  ],
+  "n_points": 640,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "3c02090fdaf1c60860a8f750d097402dbcb0ae19be7c6e24def2dcca31e9f12d",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "ZnO",
+   "Stelling",
+   "main/ZnO/nk/Stelling.yml",
+   "a5f5cba6323e2bcaa1dd4389b5722201717217c9012d990c8cb2bd39753e6ed5",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "transport layer"
+  ]
+ },
+ "aSi_Pierce1972": {
+  "source": "1) D. T. Pierce and W. E. Spicer. Electronic structure of amorphous Si from photoemission and optical studies. Phys. Rev. B 5, 3017-3029 (1972) 2) Handbook of Optical Constants of Solids, Edward D. Palik, ed. Academic Press, Boston, 1985 * Ref. 2 provides numerical values for the graphical data reported in Ref. 1",
+  "doi": "https://doi.org/10.1103/PhysRevB.5.3017",
+  "url": "https://github.com/polyanskiy/refractiveindex.info-database/blob/v2026-05-24/database/data/main/Si/nk/Pierce.yml",
+  "licence": "CC0-1.0",
+  "method": "Amorphous silicon (α-Si or a-Si). 60-nm film.",
+  "table_range_um": [
+   0.1033,
+   2.066
+  ],
+  "n_points": 46,
+  "dtype": "float64",
+  "temperature_K": null,
+  "sha256_npy": "d1737280e130416c22f14cd3b63b45e8c0099712d49371ac54e2d9fb66b5fbd1",
+  "flags": [],
+  "provenance": [
+   "refractiveindex.info",
+   "v2026-05-24",
+   "main",
+   "Si",
+   "Pierce",
+   "main/Si/nk/Pierce.yml",
+   "b17a9b9b9a274bf4e565835f10784bdd0a0d299c3bd601209e4f99e1956914f9",
+   "CC0-1.0"
+  ],
+  "tags": [
+   "pv",
+   "semiconductor",
+   "amorphous"
+  ]
+ }
+}

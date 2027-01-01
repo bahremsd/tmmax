@@ -1,0 +1,79 @@
+# a few entries of the refractiveindex.info catalogue (CC0 1.0), release v2026-05-24
+- SHELF: main
+  name: MAIN - simple inorganic materials
+  content:
+  - BOOK: Al2O3
+    name: Al<sub>2</sub>O<sub>3</sub> (Aluminium sesquioxide, Sapphire, Alumina)
+    content:
+    - PAGE: Malitson-o
+      name: 'Malitson and Dodge 1972: α-Al2O3 (Sapphire); n(o) 0.20–5.0 µm'
+      data: main/Al2O3/nk/Malitson-o.yml
+    - PAGE: Müller (film, α)
+      name: made up for the name test
+      data: main/SiO2/nk/Malitson.yml
+  - BOOK: SiO2
+    name: SiO<sub>2</sub> (Silicon dioxide, Silica, Quartz)
+    content:
+    - PAGE: Malitson
+      name: 'Malitson 1965: n 0.21–6.7 µm'
+      data: main/SiO2/nk/Malitson.yml
+  - BOOK: Si
+    name: Si (Silicon)
+    content:
+    - PAGE: Green-2008
+      name: 'Green 2008: n,k 0.25–1.45 µm'
+      data: main/Si/nk/Green-2008.yml
+- SHELF: glass
+  name: GLASS - glasses
+  content:
+  - BOOK: fused_silica
+    name: Fused silica (fused quartz)
+    content:
+    - PAGE: Malitson
+      name: 'Malitson 1965: n 0.21–3.71 µm'
+      data: main/SiO2/nk/Malitson.yml
+  - BOOK: soda-lime
+    name: Soda lime glass
+    content:
+    - PAGE: Rubin-clear
+      name: 'Rubin 1985: Clear; n,k 0.31–4.6 µm'
+      data: glass/misc/soda-lime/nk/Rubin-clear.yml
+- SHELF: specs
+  name: SPEC SHEETS - data from material suppliers
+  content:
+  - BOOK: SCHOTT-optical
+    name: SCHOTT - Optical glass
+    content:
+    - PAGE: N-BK7
+      name: N-BK7
+      data: specs/schott/optical/N-BK7.yml
+- SHELF: 3d
+  name: Selected materials for 3D artists
+  content:
+  - BOOK: crystals
+    name: CRYSTALS
+    content:
+    - PAGE: quartz
+      name: Quartz (SiO2)
+      data: main/SiO2/nk/Malitson.yml
+    - PAGE: sapphire
+      name: Sapphire (Al2O3)
+      data: main/Al2O3/nk/Malitson-o.yml
+  - BOOK: glass
+    name: GLASS
+    content:
+    - PAGE: BK7
+      name: BK7 optical glass (crown)
+      data: specs/schott/optical/N-BK7.yml
+    - PAGE: soda-lime-clear
+      name: Soda-lime glass - Clear
+      data: glass/misc/soda-lime/nk/Rubin-clear.yml
+- SHELF: popular_glass
+  name: Popular optical glasses
+  content:
+  - BOOK: BK7
+    name: BK7
+    content:
+    - PAGE: SCHOTT
+      name: N-BK7 (SCHOTT)
+      data: specs/schott/optical/N-BK7.yml

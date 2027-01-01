@@ -1,0 +1,11 @@
+{
+  "case_id": "overflow_qw500",
+  "code": "tmm 0.2.0",
+  "content_sha256": "6814b17d5cd8224320c97fac15e67c6f7f15d1451b2fb58c48be84f26a576be5",
+  "created": "2026-11-13",
+  "dtype": "float64",
+  "generator": "tools/make_reference_overflow.py",
+  "git_head": "ddf499bfbb5242297217339a014165d2ae966a8f",
+  "numpy": "2.5.3",
+  "tmmax_file": "C:\\Users\\bahre\\Desktop\\TMMax\\tmmax\\tmmax\\__init__.py"
+}

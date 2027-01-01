@@ -1,7 +1,7 @@
 .. role:: tmmgreen
 
 :tmmgreen:`TMMax`: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX
-==========
+=====================================================================================================================
 
 .. image:: _static/logo_tmmax.png
    :width: 100%
@@ -13,7 +13,7 @@ Traditional implementations of the transfer matrix method remain widely used for
 
 Originally developed with CPU-based execution to ensure broad accessibility, :tmmgreen:`TMMax` seamlessly scales to GPU and TPU platforms through JAX’s unified execution model. This ensures that users can benefit from both flexibility and computational efficiency, regardless of their available hardware.
 
-:tmmgreen:`TMMax` also provides a curated material database with over 30 commonly used thin-film materials. Most refractive index and extinction coefficient datasets are sourced from `refractiveindex.info <https://refractiveindex.info/>`_, which compiles values from peer-reviewed literature. The database is fully extensible, and contributions from the community are encouraged. Researchers can easily add new materials by submitting issues or pull requests, supporting collaborative growth of the resource.
+:tmmgreen:`TMMax` also provides a curated material database with 71 data sets for commonly used thin-film materials. Most refractive index and extinction coefficient datasets are sourced from `refractiveindex.info <https://refractiveindex.info/>`_, which compiles values from peer-reviewed literature. The database is fully extensible, and contributions from the community are encouraged. Researchers can easily add new materials by submitting issues or pull requests, supporting collaborative growth of the resource.
 
 Beyond forward simulation, :tmmgreen:`TMMax` natively supports automatic differentiation via JAX’s autograd functionality. This enables analytical gradient calculations of optical properties with respect to arbitrary system parameters. Such capabilities open the door to gradient-based inverse design, optimization workflows assisted by machine learning, and parameter estimation tasks in photonics, thereby establishing :tmmgreen:`TMMax` as a powerful enabler for next-generation thin-film engineering.
 
@@ -64,6 +64,14 @@ Benchmarking demonstrates that :tmmgreen:`TMMax` is capable of simulating thin-f
        <span class="tooltiptext">Theoretical background, motivation, and numerical benchmark results</span>
    </div><br>
 
+   <div class="tooltip"><a href="migration/index.html">Coming from another code</a>
+       <span class="tooltiptext">Byrnes tmm, tmm_fast and PyMoosh in terms of TMMax</span>
+   </div><br>
+
+   <div class="tooltip"><a href="api/index.html">API reference</a>
+       <span class="tooltiptext">Every function with its arguments</span>
+   </div><br>
+
    <div class="tooltip"><a href="examples/index.html">Examples</a>
        <span class="tooltiptext">Demonstration cases for practical use</span>
    </div><br>
@@ -90,31 +98,41 @@ Benchmarking demonstrates that :tmmgreen:`TMMax` is capable of simulating thin-f
    installation
    quickstart
    user_guide/index
+   migration/index
+   api/index
+   known_issues
+   policy
+   api_stability
    examples/index
+   pv/index
    tmmax_workshops/index
    contributing
+   dev/numerical_contract
+   dev/extension_contract
+   dev/legacy_map
+   dev/core_gate
    credits
    faq
 
 Citing :tmmgreen:`TMMax`
-==========
+========================
 
 If you find the :tmmgreen:`TMMax` library useful in your work, we kindly ask that you consider citing it.  
 
-The current version is available as an **arXiv** preprint. A submission to the **Journal of Open Source Software (JOSS)** is currently under review, and we will update the reference once it is published.
+The software paper is published in the **Journal of Open Source Software (JOSS)**, DOI `10.21105/joss.09088 <https://doi.org/10.21105/joss.09088>`_.
 
 Here is the recommended citation in BibTeX format:
 
 .. code-block:: latex
 
-   @misc{danis2025tmmaxhighperformancemodelingmultilayer,
-         title={TMMax: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX}, 
-         author={Bahrem Serhat Danis and Esra Zayim},
-         year={2025},
-         eprint={2507.11341},
-         archivePrefix={arXiv},
-         primaryClass={physics.comp-ph},
-         url={https://arxiv.org/abs/2507.11341}, 
+   @article{tmmax,
+         doi = {10.21105/joss.09088},
+         url = {https://doi.org/10.21105/joss.09088},
+         year = {2025}, publisher = {The Open Journal},
+         volume = {10}, number = {114}, pages = {9088},
+         author = {Danis, Bahrem Serhat and Zayim, Esra},
+         title = {TMMax: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX},
+         journal = {Journal of Open Source Software}
    }
 
 License
@@ -125,6 +143,6 @@ This project is licensed under the  `MIT License <https://opensource.org/license
 
 
 Acknowledgements
-==========
+================
 
 This work was supported by the Scientific and Technological Research Council of Türkiye (TUBITAK) under the 2209-A Research Project Support Programme for Undergraduate Students, 2022 First-Term Call.

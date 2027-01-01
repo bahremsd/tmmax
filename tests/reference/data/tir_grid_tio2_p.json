@@ -1,0 +1,10 @@
+{
+  "case_id": "tir_grid_tio2_p",
+  "code": "tmm 0.2.0",
+  "content_sha256": "90f27b0f08f0da333c9513a5b93a351b93d6b5424b7ee71f45820807336fd981",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 2aa976e7becd15ce3c49a1349a0cc4b50e865c5e",
+  "numpy": "2.5.3"
+}

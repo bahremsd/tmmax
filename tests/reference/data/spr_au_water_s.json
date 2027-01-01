@@ -1,0 +1,10 @@
+{
+  "case_id": "spr_au_water_s",
+  "code": "tmm 0.2.0",
+  "content_sha256": "08cde98cdceff7859cb7fd18b8979df2afb4fed85d89ab0082063acc42bb378a",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 2aa976e7becd15ce3c49a1349a0cc4b50e865c5e",
+  "numpy": "2.5.3"
+}

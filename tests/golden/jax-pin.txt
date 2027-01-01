@@ -1,0 +1,6 @@
+# Exact JAX/JAXlib/NumPy versions that TEST-01 recorded the golden data with.
+# Recording platform: CPU, x64 off, Python 3.12.15 (see tests/golden/manifest.json).
+# pip accepts this file as requirements (-r) and as a constraints file (-c).
+jax==0.12.0.1
+jaxlib==0.12.0.1
+numpy==2.5.3

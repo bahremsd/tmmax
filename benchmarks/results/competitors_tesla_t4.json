@@ -1,0 +1,73 @@
+{
+ "environment": {
+  "tmmax": "1.2.0.dev0",
+  "jax": "0.12.2",
+  "jaxlib": "0.12.2",
+  "numpy": "2.6.0",
+  "python": "3.12.16",
+  "system": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+  "cpu": "Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz",
+  "cores": 40,
+  "devices": [
+   "gpu: Tesla T4"
+  ],
+  "x64": true,
+  "XLA_FLAGS": "",
+  "OMP_NUM_THREADS": "",
+  "cores_of_the_job": 4
+ },
+ "grid": [
+  20,
+  50
+ ],
+ "rows": [
+  {
+   "engine": "tmmax",
+   "layers": 8,
+   "compile_s": 0.5300097540020943,
+   "median_s": 0.00044835731387138367,
+   "min_s": 0.0004455186426639557,
+   "runs": 20
+  },
+  {
+   "engine": "tmm",
+   "layers": 8,
+   "max_difference": 3.774758283725532e-15,
+   "median_s": 0.22022847831249237,
+   "min_s": 0.21929338201880455,
+   "runs": 3
+  },
+  {
+   "engine": "tmmax",
+   "layers": 80,
+   "compile_s": 0.6960682384669781,
+   "median_s": 0.0031953994184732437,
+   "min_s": 0.0031272321939468384,
+   "runs": 20
+  },
+  {
+   "engine": "tmm",
+   "layers": 80,
+   "max_difference": 6.733502644351574e-14,
+   "median_s": 1.3368989937007427,
+   "min_s": 1.3234842717647552,
+   "runs": 3
+  },
+  {
+   "engine": "tmmax",
+   "layers": 200,
+   "compile_s": 0.6659995913505554,
+   "median_s": 0.007553407922387123,
+   "min_s": 0.005112934857606888,
+   "runs": 20
+  },
+  {
+   "engine": "tmm",
+   "layers": 200,
+   "max_difference": 2.8388402739665253e-13,
+   "median_s": 2.8803351037204266,
+   "min_s": 2.8614897541701794,
+   "runs": 3
+  }
+ ]
+}

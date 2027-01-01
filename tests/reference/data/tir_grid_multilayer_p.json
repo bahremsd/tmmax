@@ -1,0 +1,10 @@
+{
+  "case_id": "tir_grid_multilayer_p",
+  "code": "tmm 0.2.0",
+  "content_sha256": "0ca80c12c93aa563dad6f5be809b8bf84d892888b714113e34be494b0a0d5596",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 2aa976e7becd15ce3c49a1349a0cc4b50e865c5e",
+  "numpy": "2.5.3"
+}

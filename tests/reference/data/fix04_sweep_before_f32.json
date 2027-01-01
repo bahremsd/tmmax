@@ -1,0 +1,12 @@
+{
+  "case_id": "fix04_sweep_before_f32",
+  "code": "tmmax master",
+  "content_sha256": "6da6ce61d61afb2dac7bcde8ed976ddee3d3164bfcd7740d2df717ad193ec601",
+  "created": "2026-11-13",
+  "dtype": "float64",
+  "generator": "tools/make_reference_overflow.py",
+  "git_head": "7e197f82b014c4797abd602fba3a3ccb31efef52",
+  "numpy": "2.5.3",
+  "tmmax_file": "C:\\Users\\bahre\\Desktop\\TMMax\\tmmax-fix04-master\\tmmax\\__init__.py",
+  "tmmax_root": "C:\\Users\\bahre\\Desktop\\TMMax\\tmmax-fix04-master"
+}

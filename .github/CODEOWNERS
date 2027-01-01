@@ -1,0 +1,2 @@
+# The frozen public-API snapshot needs owner review (TEST-02, decision D1).
+tests/api/public_api_v1.json @bahremsd

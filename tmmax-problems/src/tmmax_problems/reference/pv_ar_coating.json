@@ -1,0 +1,19 @@
+{
+ "problem": "pv_ar_coating",
+ "tmmax": "1.2.0.dev0",
+ "jax": "0.12.0.1",
+ "seed": 0,
+ "n_starts": 60,
+ "median_random_loss": 6.181641426520175,
+ "solutions": [
+  {
+   "kind": "best_known",
+   "thickness_m": [
+    9.599773007829052e-08,
+    6.77804997033258e-08
+   ],
+   "loss": 2.4411232473834925,
+   "source": "L-BFGS-B from 60 starts"
+  }
+ ]
+}

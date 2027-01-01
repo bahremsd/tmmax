@@ -3,6 +3,69 @@
 Benchmarks
 ==========
 
+Three numbers describe the speed of a JAX program: the time to import it, the time to **compile** it for a new shape, and the time to **run** it. A benchmark that
+mixes them says little. ``benchmarks/suite.py`` measures compilation and run time apart, waits for every result, and compares it with a double-precision NumPy
+reference; the error stands next to the time. :doc:`performance` explains how to use the results.
+The tables name ``1.2.0.dev0``: that was the name of 2.0.0 during its development.
+
+.. code-block:: bash
+
+   python benchmarks/suite.py --out mine.json            # --x64 for double precision, --quick for a minute
+   python benchmarks/bench_competitors.py --out other.json
+   python benchmarks/table.py                            # rewrites the tables below from benchmarks/results
+
+The new API against the kernel of version 1.0
+---------------------------------------------
+
+.. include:: ../_includes/benchmarks/cpu_2core_f32.rst
+
+Double precision
+----------------
+
+.. include:: ../_includes/benchmarks/cpu_2core_x64.rst
+
+A cluster node and a graphics card
+----------------------------------
+
+Four cores of a cluster node:
+
+.. include:: ../_includes/benchmarks/valar_cpu_4core_f32.rst
+
+.. include:: ../_includes/benchmarks/valar_cpu_4core_x64.rst
+
+A Tesla T4. Its data sheet gives double precision 1/32 of the speed of single precision; these programs become about three times slower.
+
+.. include:: ../_includes/benchmarks/tesla_t4_f32.rst
+
+.. include:: ../_includes/benchmarks/tesla_t4_x64.rst
+
+Very deep stacks
+----------------
+
+``spectrum(..., combine="associative")`` joins the layers in pairs. A graphics card gains much, a processor nothing; see :doc:`performance`.
+
+.. include:: ../_includes/benchmarks/deep_stacks_tesla_t4.rst
+
+.. include:: ../_includes/benchmarks/deep_stacks_valar_4core.rst
+
+Other programs
+--------------
+
+One thread, double precision, the same stack for all. ``tmm`` is the reference implementation of Byrnes; it computes one point at a time and more quantities than R.
+
+.. include:: ../_includes/benchmarks/competitors_cpu_1core.rst
+
+One core of the cluster node, and the Tesla T4 next to one core for ``tmm``:
+
+.. include:: ../_includes/benchmarks/competitors_valar_1core.rst
+
+.. include:: ../_includes/benchmarks/competitors_tesla_t4.rst
+
+The benchmark of the software paper
+-----------------------------------
+
+The figures below belong to version 1.0 and the paper in JOSS. Their times contain the compilation.
+
 In multilayer optical thin-film simulations using the TMM, evaluating the runtime under different configurations and analyzing scalability are critical, as the parameters that most significantly affect runtime include the number of layers in the multilayer structure, the length of the wavelength array, and the length of the angle of incidence array. Each of these parameters can substantially increase the computational load. To benchmark the performance of the :tmmgreen:`TMMax` library, we used the tmm library developed by Steven Byrnes, which is implemented in Python using the NumPy, as the baseline. In all comparisons, both libraries receive identical inputs; that is, the same layer structure, material parameters, wavelength arrays, and angle arrays, ensuring a direct and fair performance comparison.
 
 .. figure:: ../_static/layer_benchmark_figure.png

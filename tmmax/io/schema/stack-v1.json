@@ -1,0 +1,208 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/bahremsd/tmmax/stack-v1.json",
+ "title": "tmmax stack file, version 1",
+ "type": "object",
+ "properties": {
+  "tmmax_stack": {
+   "const": 1
+  },
+  "name": {
+   "type": "string"
+  },
+  "units": {
+   "type": "object",
+   "properties": {
+    "length": {
+     "enum": [
+      "m",
+      "um",
+      "nm"
+     ]
+    },
+    "wavelength": {
+     "enum": [
+      "m",
+      "um",
+      "nm"
+     ]
+    },
+    "angle": {
+     "enum": [
+      "deg",
+      "rad"
+     ]
+    }
+   },
+   "required": [
+    "length",
+    "wavelength",
+    "angle"
+   ],
+   "additionalProperties": false
+  },
+  "incident": {
+   "$ref": "#/$defs/medium"
+  },
+  "exit": {
+   "$ref": "#/$defs/medium"
+  },
+  "layers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "material": {
+      "$ref": "#/$defs/medium"
+     },
+     "thickness": {
+      "type": "number",
+      "minimum": 0
+     },
+     "incoherent": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "material",
+     "thickness"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "sweep": {
+   "type": "object",
+   "properties": {
+    "wavelength": {
+     "$ref": "#/$defs/grid"
+    },
+    "angle": {
+     "$ref": "#/$defs/grid"
+    },
+    "polarization": {
+     "oneOf": [
+      {
+       "enum": [
+        "s",
+        "p",
+        "u"
+       ]
+      },
+      {
+       "type": "array",
+       "items": {
+        "enum": [
+         "s",
+         "p",
+         "u"
+        ]
+       },
+       "minItems": 1
+      }
+     ]
+    }
+   },
+   "required": [
+    "wavelength"
+   ],
+   "additionalProperties": false
+  },
+  "outputs": {
+   "oneOf": [
+    {
+     "enum": [
+      "R",
+      "T",
+      "A"
+     ]
+    },
+    {
+     "type": "array",
+     "items": {
+      "enum": [
+       "R",
+       "T",
+       "A"
+      ]
+     },
+     "minItems": 1
+    }
+   ]
+  }
+ },
+ "required": [
+  "tmmax_stack",
+  "units",
+  "incident",
+  "layers",
+  "exit",
+  "sweep"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "medium": {
+   "oneOf": [
+    {
+     "type": "string",
+     "minLength": 1,
+     "not": {
+      "pattern": "^\\s*[-+]?[0-9.]+([eE][-+]?[0-9]+)?\\s*$"
+     }
+    },
+    {
+     "type": "number"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "n": {
+       "type": "number"
+      },
+      "k": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "n"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "grid": {
+   "oneOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 1
+    },
+    {
+     "type": "object",
+     "properties": {
+      "start": {
+       "type": "number"
+      },
+      "stop": {
+       "type": "number"
+      },
+      "num": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "required": [
+      "start",
+      "stop",
+      "num"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  }
+ }
+}

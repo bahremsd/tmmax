@@ -1,0 +1,153 @@
+{
+ "environment": {
+  "tmmax": "1.2.0.dev0",
+  "jax": "0.12.2",
+  "jaxlib": "0.12.2",
+  "numpy": "2.6.0",
+  "python": "3.12.16",
+  "system": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+  "cpu": "Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz",
+  "cores": 40,
+  "devices": [
+   "cpu: cpu"
+  ],
+  "x64": false,
+  "XLA_FLAGS": "",
+  "OMP_NUM_THREADS": "",
+  "cores_of_the_job": 4
+ },
+ "rows": [
+  {
+   "engine": "scan",
+   "layers": 100,
+   "wavelengths": 1,
+   "compile_s": 0.2761545069515705,
+   "temp_bytes": 961,
+   "median_s": 2.7871690690517426e-05,
+   "min_s": 2.0371749997138977e-05,
+   "runs": 20,
+   "value": 0.7570251226425171
+  },
+  {
+   "engine": "tree",
+   "layers": 100,
+   "wavelengths": 1,
+   "compile_s": 0.4489412661641836,
+   "temp_bytes": 8712,
+   "median_s": 3.4205615520477295e-05,
+   "min_s": 3.329664468765259e-05,
+   "runs": 20,
+   "value": 0.7570246458053589
+  },
+  {
+   "engine": "scan",
+   "layers": 100,
+   "wavelengths": 100,
+   "compile_s": 0.5017037056386471,
+   "temp_bytes": 900256,
+   "median_s": 0.0004513431340456009,
+   "min_s": 0.0004303399473428726,
+   "runs": 20,
+   "value": 80.07350158691406
+  },
+  {
+   "engine": "tree",
+   "layers": 100,
+   "wavelengths": 100,
+   "compile_s": 0.5278818868100643,
+   "temp_bytes": 803416,
+   "median_s": 0.0006229672580957413,
+   "min_s": 0.0005352366715669632,
+   "runs": 20,
+   "value": 80.07347869873047
+  },
+  {
+   "engine": "scan",
+   "layers": 1000,
+   "wavelengths": 1,
+   "compile_s": 0.36853181198239326,
+   "temp_bytes": 89480,
+   "median_s": 9.294506162405014e-05,
+   "min_s": 9.203515946865082e-05,
+   "runs": 20,
+   "value": 1.0000101327896118
+  },
+  {
+   "engine": "tree",
+   "layers": 1000,
+   "wavelengths": 1,
+   "compile_s": 0.46109714545309544,
+   "temp_bytes": 79656,
+   "median_s": 0.00012685172259807587,
+   "min_s": 0.00012595579028129578,
+   "runs": 20,
+   "value": 1.0000083446502686
+  },
+  {
+   "engine": "scan",
+   "layers": 1000,
+   "wavelengths": 100,
+   "compile_s": 0.44082909636199474,
+   "temp_bytes": 8910240,
+   "median_s": 0.0029645031318068504,
+   "min_s": 0.0025325268507003784,
+   "runs": 20,
+   "value": 100.00071716308594
+  },
+  {
+   "engine": "tree",
+   "layers": 1000,
+   "wavelengths": 100,
+   "compile_s": 0.8647555541247129,
+   "temp_bytes": 7911776,
+   "median_s": 0.0025912607088685036,
+   "min_s": 0.0024215150624513626,
+   "runs": 20,
+   "value": 100.00065612792969
+  },
+  {
+   "engine": "scan",
+   "layers": 10000,
+   "wavelengths": 1,
+   "compile_s": 0.41519574262201786,
+   "temp_bytes": 890824,
+   "median_s": 0.0006806887686252594,
+   "min_s": 0.0006244666874408722,
+   "runs": 20,
+   "value": 1.000001072883606
+  },
+  {
+   "engine": "tree",
+   "layers": 10000,
+   "wavelengths": 1,
+   "compile_s": 0.7059353403747082,
+   "temp_bytes": 1360976,
+   "median_s": 0.0009051961824297905,
+   "min_s": 0.0008159242570400238,
+   "runs": 20,
+   "value": 1.0000014305114746
+  },
+  {
+   "engine": "scan",
+   "layers": 10000,
+   "wavelengths": 100,
+   "compile_s": 0.5708552170544863,
+   "temp_bytes": 89010272,
+   "median_s": 0.058105746284127235,
+   "min_s": 0.05204293690621853,
+   "runs": 20,
+   "value": 100.00225830078125
+  },
+  {
+   "engine": "tree",
+   "layers": 10000,
+   "wavelengths": 100,
+   "compile_s": 1.249040773138404,
+   "temp_bytes": 136012672,
+   "median_s": 0.07321380265057087,
+   "min_s": 0.0678757056593895,
+   "runs": 20,
+   "value": 100.00225067138672
+  }
+ ]
+}

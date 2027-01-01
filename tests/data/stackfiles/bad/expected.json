@@ -1,0 +1,7 @@
+{
+ "typo.yaml": "layers[0]: unknown key 'thikness'; did you mean 'thickness'?",
+ "text_number.yaml": "1.0e+6",
+ "no_units.yaml": "'units' is missing",
+ "newer.yaml": "upgrade tmmax",
+ "many.yaml": "sweep.polarization"
+}

@@ -1,11 +1,19 @@
 # **TMMax: High-performance modeling of multilayer thin-film structures using transfer matrix method with JAX**
 
+<!-- remove this notice in the release after 2.0.0 -->
+> **Notice:** tmmax 1.1.4 from PyPI gives wrong results for multilayer stacks. Upgrade with `pip install -U tmmax` to 2.0.0 or newer. Details: [Known issues and affected versions](https://tmmax.readthedocs.io/en/latest/known_issues.html).
+
+**Material data limits:** some bundled tables are too lossy for low-loss coating work or cover only part of the range. See [Data limits and advisories](https://tmmax.readthedocs.io/en/latest/user_guide/data_limits.html).
+
 [![PyPI Version](https://img.shields.io/pypi/v/tmmax.svg)](https://pypi.org/project/tmmax/)
-[![License](https://img.shields.io/github/license/bahremsd/tmmax.svg)](https://github.com/serhatdann/tmmax/blob/main/LICENSE)
+[![CI](https://github.com/bahremsd/tmmax/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/bahremsd/tmmax/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/bahremsd/tmmax.svg)](https://github.com/bahremsd/tmmax/blob/master/LICENSE)
 [![Documentation Status](https://readthedocs.org/projects/tmmax/badge/?version=latest)](https://tmmax.readthedocs.io/en/latest/index.html)
 [![DOI](https://img.shields.io/badge/DOI-10.48550%2FarXiv.2507.11341-b31b1b.svg)](https://doi.org/10.48550/arXiv.2507.11341)
 [![DOI](https://joss.theoj.org/papers/712c9ff83afb445ed24c166759c8093b/status.svg)](https://joss.theoj.org/papers/712c9ff83afb445ed24c166759c8093b)
 [![DOI](https://zenodo.org/badge/854440500.svg)](https://doi.org/10.5281/zenodo.17361546)
+
+See the [compatibility and deprecation policy](https://tmmax.readthedocs.io/en/latest/policy.html).
 
 <div align="center">
   <a href="https://pypi.org/project/tmmax/">
@@ -20,6 +28,7 @@
     <li><a href="#introduction">Introduction</a></li>
     <li><a href="#documentation">Documentation</a></li>
     <li><a href="#usage">Usage</a></li>
+    <li><a href="#coding-with-ai-agents">Coding with AI agents</a></li>
     <li><a href="#database">Database</a></li>
     <li><a href="#benchmarks">Benchmarks</a></li>
     <li><a href="#minimum-requirements-and-installation">Installation</a></li>
@@ -31,22 +40,26 @@
 
 ## Introduction
 
-`tmmax` is a high-performance computational library designed for efficient calculation of optical properties in multilayer thin-film structures. Engineered to serve as a Swiss Army knife tool for thin-film optics research, `tmmax` integrates a comprehensive suite of advanced numerical methods. At its core, `tmmax` leverages JAX to enable just-in-time (JIT) compilation, vectorization and XLA (Accelerated Linear Algebra) operations, dramatically accelerating the evaluation of optical responses in multilayer coatings. By exploiting these capabilities, `tmmax` achieves exceptional computational speed, making it the optimal choice for modeling and analyzing complex systems.
+`tmmax` is a computational library for modelling reflection and transmission of planar multilayer thin films with the transfer matrix method in JAX. It provides one TMM solver for coherent and incoherent stacks in s and p polarization, a material database, and a thickness-sensitivity helper. JAX provides vectorization and XLA (Accelerated Linear Algebra) operations for fast evaluation of optical responses.
 
-Originally architected for CPU-based execution to ensure accessibility and scalability across diverse hardware configurations, `tmmax` seamlessly extends its computational efficiency to GPU and TPU platforms, thanks to JAX’s unified execution model. This adaptability ensures that high-performance simulations can be executed efficiently across a range of computing environments without modifying the core implementation. Moreover, `tmmax` natively supports automatic differentiation through JAX’s powerful autograd framework, allowing users to compute analytical gradients of optical properties with respect to arbitrary system parameters. This capability makes it particularly well-suited for gradient-based inverse design, machine learning-assisted optimization, and parameter estimation in photonic applications, providing a direct pathway to next-generation thin-film engineering.
+Originally architected for CPU-based execution to ensure accessibility and scalability across diverse hardware configurations, `tmmax` seamlessly extends its computational efficiency to GPU and TPU platforms, thanks to JAX’s unified execution model. This adaptability ensures that high-performance simulations can be executed efficiently across a range of computing environments without modifying the core implementation. Moreover, `tmmax` natively supports automatic differentiation through JAX’s powerful autograd framework, allowing users to compute analytical gradients of optical properties with respect to layer thicknesses, wavelengths, and angles of incidence. This capability makes it particularly well-suited for gradient-based inverse design, machine learning-assisted optimization, and parameter estimation in photonic applications, providing a direct pathway to next-generation thin-film engineering.
 
 
 ## Documentation
 
 The complete documentation for TMMax is available in the [TMMax Read The Docs](https://tmmax.readthedocs.io/en/latest/). This repository provides an extensive set of examples demonstrating the key functionalities of tmmax, enabling users to efficiently analyze and manipulate multilayer thin-film stacks.
 
+The user guide also contains a [units and conventions summary](https://github.com/bahremsd/tmmax/blob/master/docs/source/user_guide/conventions.rst), a [scope statement](https://github.com/bahremsd/tmmax/blob/master/docs/source/user_guide/scope.rst), a [feature-status table](https://github.com/bahremsd/tmmax/blob/master/docs/source/user_guide/feature_status.rst), an [accuracy page](https://tmmax.readthedocs.io/en/latest/user_guide/accuracy.html) with measured float32 and x64 results, and a [Byrnes `tmm` compatibility layer](https://tmmax.readthedocs.io/en/latest/user_guide/byrnes_compat.html) (`tmmax.compat.tmm`).
+
 The examples cover fundamental and advanced use cases, including:
 
-- Material Database Management: Retrieving wavelength-dependent refractive index (n) and extinction coefficient (k) data from the built-in material database. Users can seamlessly add new materials, modify existing entries, or remove materials while maintaining database integrity.
+- Material Database Management: Retrieving wavelength-dependent refractive index (n) and extinction coefficient (k) data from the built-in material database. New materials can be added with the `add_material_to_nk_database` function; to modify or remove existing entries, edit the data files in `tmmax/nk_data/` by hand.
 
 - Thin-Film Optical Properties: Computing reflection (R), transmission (T), and absorption (A) spectra for both coherent and incoherent multilayer thin-film structures.
 
-- Filter Design and Optimization: Rapid simulation of optical filters, showcasing how tmmax efficiently models various thin-film coatings, such as anti-reflective coatings, high-reflectivity mirrors, and bandpass filters.
+- Filter simulation: Rapid simulation of optical filters, including anti-reflective coatings and high-reflectivity mirrors.
+
+All 45 example notebooks are in the folder [`examples`](https://github.com/bahremsd/tmmax/tree/master/examples). The [gallery](https://tmmax.readthedocs.io/en/latest/examples/index.html) shows them with their results.
 
 ## Usage
 
@@ -59,24 +72,28 @@ from tmmax.tmm import tmm
 # Define your multilayer stack and simulation parameters
 
 material_list = ["Air", "Y2O3", "TiO2", "Y2O3", "TiO2", "Y2O3", "TiO2", "SiO2"]
-thickness_list = jnp.array([630e-9, 200e-9, 630e-9, 200e-9, 630e-9, 200e-9])  
-wavelength_arr  = jnp.linspace(500e-9, 700e-9, 1000)
-angle_of_incidences  = jnp.linspace(0, (70*jnp.pi/180), 1000)
-polarization = 's'
+thickness_list = jnp.array([630e-9, 200e-9, 630e-9, 200e-9, 630e-9, 200e-9])
+wavelength_arr = jnp.linspace(500e-9, 700e-9, 1000)
+angle_of_incidences = jnp.linspace(0, (70 * jnp.pi / 180), 1000)
+polarization = "s"
 
-R_s, T_s = tmm(material_list = material_list,
-               thickness_list = thickness_list,
-               wavelength_arr = wavelength_arr,
-               angle_of_incidences = angle_of_incidences,
-               polarization = polarization)
+R_s, T_s = tmm(
+    material_list=material_list,
+    thickness_list=thickness_list,
+    wavelength_arr=wavelength_arr,
+    angle_of_incidences=angle_of_incidences,
+    polarization=polarization,
+)
 
-polarization = 'p'
+polarization = "p"
 
-R_p, T_p = tmm(material_list = material_list,
-               thickness_list = thickness_list,
-               wavelength_arr = wavelength_arr,
-               angle_of_incidences = angle_of_incidences,
-               polarization = polarization)
+R_p, T_p = tmm(
+    material_list=material_list,
+    thickness_list=thickness_list,
+    wavelength_arr=wavelength_arr,
+    angle_of_incidences=angle_of_incidences,
+    polarization=polarization,
+)
 ```
 
 <div align="center">
@@ -94,34 +111,90 @@ from tmmax.tmm import tmm
 material_list = ["Air", "Y2O3", "TiO2", "Y2O3", "TiO2", "Y2O3", "TiO2", "SiO2"]
 thickness_list = jnp.array([2000e-9, 100e-9, 2000e-9, 100e-9, 2000e-9, 100e-9])
 coherency_list = jnp.array([1, 0, 1, 0, 1, 0])
-wavelength_arr  = jnp.linspace(500e-9, 700e-9, 1000)
-angle_of_incidences  = jnp.linspace(0, (70*jnp.pi/180), 1000)
-polarization = 's'
+# or equivalently incoherent=[True, False, True, False, True, False] (True = incoherent)
+wavelength_arr = jnp.linspace(500e-9, 700e-9, 1000)
+angle_of_incidences = jnp.linspace(0, (70 * jnp.pi / 180), 1000)
+polarization = "s"
 
-R_s, T_s = tmm(material_list = material_list,
-               thickness_list = thickness_list,
-               wavelength_arr = wavelength_arr,
-               angle_of_incidences = angle_of_incidences,
-               coherency_list = coherency_list,
-               polarization = polarization)
+R_s, T_s = tmm(
+    material_list=material_list,
+    thickness_list=thickness_list,
+    wavelength_arr=wavelength_arr,
+    angle_of_incidences=angle_of_incidences,
+    coherency_list=coherency_list,
+    polarization=polarization,
+)
 
-polarization = 'p'
+polarization = "p"
 
-R_p, T_p = tmm(material_list = material_list,
-               thickness_list = thickness_list,
-               wavelength_arr = wavelength_arr,
-               angle_of_incidences = angle_of_incidences,
-               coherency_list = coherency_list,
-               polarization = polarization)
+R_p, T_p = tmm(
+    material_list=material_list,
+    thickness_list=thickness_list,
+    wavelength_arr=wavelength_arr,
+    angle_of_incidences=angle_of_incidences,
+    coherency_list=coherency_list,
+    polarization=polarization,
+)
 ```
+
+A worked example with a genuinely thick 500 um substrate, showing the coherent fringes, the incoherent curve, the fringe average and a cross-check against Byrnes `tmm`, is in the gallery: [Coherent vs incoherent treatment of a thick substrate](https://tmmax.readthedocs.io/en/latest/examples/coherent_vs_incoherent_thick_substrate.html).
+
+### Stacks as objects
+
+`tmmax.make_stack` and `tmmax.spectrum` are the newer interface. Layers are names, numbers or materials, one call gives every polarization, and the result is differentiable with respect to thicknesses and optical constants.
+
+```python
+import jax
+import jax.numpy as jnp
+import tmmax
+
+stack = tmmax.make_stack(["Air", "SiO2", "TiO2", "SiO2", 1.52], [94e-9, 60e-9, 94e-9])
+wavelengths = jnp.linspace(450e-9, 700e-9, 251)
+angles = jnp.deg2rad(jnp.array([0.0, 45.0]))
+
+out = tmmax.spectrum(stack, wavelengths, angles, polarization="both")
+print(out.s.R.shape, out.p.T.shape)  # (2, 251) (2, 251)
+
+
+def mean_reflectance(thickness):
+    return tmmax.spectrum(stack.with_thickness(thickness), wavelengths).R.mean()
+
+
+print(jax.grad(mean_reflectance)(stack.thickness))  # 1/m, one number per layer
+```
+
+The same stack works with the rest of the package:
+
+| Task | Module |
+|---|---|
+| fields, absorption per layer, solar cells | `tmmax.fields`, `tmmax.pv` |
+| optical constants: models, mixtures, refractiveindex.info | `tmmax.materials`, `tmmax.io` |
+| fits to spectra and ellipsometry | `tmmax.fit`, `tmmax.ellipsometry`, `tmmax.measurement` |
+| design of coatings and production tolerances | `tmmax.design`, `tmmax.manufacturing` |
+| colour, thermal emission, plasmon sensors, short pulses | `tmmax.color`, `tmmax.thermal`, `tmmax.plasmonics`, `tmmax.ultrafast` |
+| anisotropic layers, modes, OLEDs, X-ray reflectivity | `tmmax.experimental` |
+
+The [feature status](https://tmmax.readthedocs.io/en/latest/user_guide/feature_status.html) page lists everything and says what is stable. The same calculation from the shell: `tmmax template > stack.yaml`, then `tmmax run stack.yaml` (needs `pip install "tmmax[cli]"`).
+
+## Coding with AI agents
+
+Claude Code, Codex, Grok, Cursor, Copilot and similar tools write better tmmax code with the guide that comes with the package: rules, tested recipes, all materials and all functions. Put this into the `AGENTS.md` of your project (Claude Code: write `@AGENTS.md` into `CLAUDE.md`):
+
+```md
+## Thin films
+Use tmmax for the optics of thin films. Before you write code, run `tmmax guide` and follow it.
+Find functions with `tmmax guide api --find WORD`. Do not guess names.
+```
+
+The guide is also an [Agent Skill](https://agentskills.io): `uvx library-skills` links it into a project with a `.venv`. Chat programs can read [llms-full.txt](https://tmmax.readthedocs.io/en/latest/llms-full.txt). More on the page [Coding with AI agents](https://tmmax.readthedocs.io/en/latest/user_guide/ai_agents.html). Agents that change tmmax itself read [AGENTS.md](https://github.com/bahremsd/tmmax/blob/master/AGENTS.md).
 
 ## Database
 
-The `tmmax` repository features a database of 29 materials commonly used in optical thin film research. These materials is selected based on their prevalence in the field, as highlighted in the 18th chapter of _Thin-Film Optical Filters, Fifth Edition by H. Angus Macleod_ [doi](https://doi.org/10.1201/b21960). However, it’s important to clarify that these materials are not directly sourced from the book; rather, the book provides a reference for materials typically utilized in thin-film optics studies. The material data, including refractive index (n) and extinction coefficient (k) values, is available in the `tmmax/nk_data` folder in both .csv and .npy formats. While the initial data was stored in .csv format, the repository switched to .npy to leverage JAX’s faster data loading capabilities, as reading .csv files was slower in comparison.
+The `tmmax` repository features a database of 71 data sets for materials commonly used in optical thin film research: 35 materials of version 1.0 and 36 newer data sets named by author and year, such as `Au_JohnsonChristy1972`, `Si_Green2008` and `NBK7_Schott`. The first 35 materials were selected based on their prevalence in the field, as highlighted in the 18th chapter of _Thin-Film Optical Filters, Fifth Edition by H. Angus Macleod_ [doi](https://doi.org/10.1201/b21960). However, it’s important to clarify that these materials are not directly sourced from the book; rather, the book provides a reference for materials typically utilized in thin-film optics studies. The material data, including refractive index (n) and extinction coefficient (k) values, is available in the folders `tmmax/nk_data` and `tmmax/materials/data` in both .csv and .npy formats. While the initial data was stored in .csv format, the repository switched to .npy to leverage JAX’s faster data loading capabilities, as reading .csv files was slower in comparison.
 
-Most of the refractive index and extinction coefficient data for the materials in the database is obtained from [refractiveindex.info](https://refractiveindex.info/), which itself aggregates data from various research articles. To ensure proper attribution, we will provide references to the original sources for each material in the `docs/database_info` folder. You can access these references by reviewing the `README` file in that directory. 
+Most of the refractive index and extinction coefficient data for the materials in the database is obtained from [refractiveindex.info](https://refractiveindex.info/), which itself aggregates data from various research articles. To ensure proper attribution, the references to the original sources of all 71 data sets are in [`database_info/README.md`](https://github.com/bahremsd/tmmax/blob/master/database_info/README.md). 
 
-For example, to visualize the n and k data for SiO2, a material with widely accepted optical properties, you can use the `visualize_material_properties(material_name = "SiO2")` function in the `tmmax/nk_data`. This allows for a straightforward representation of the material's refractive index and extinction coefficient.
+For example, to visualize the n and k data for SiO2, a material with widely accepted optical properties, you can use the `visualize_material_properties(material_name = "SiO2")` function in `tmmax/data.py`. This allows for a straightforward representation of the material's refractive index and extinction coefficient.
 
 
 <div align="center">
@@ -151,13 +224,11 @@ One of the primary factors influencing computational complexity in tmm simulatio
 
 ## Minimum Requirements and Installation
 
-- **Python**: ≥ 3.10  
+- **Python**: ≥ 3.11  
 - **Operating System**: Linux, macOS, or Windows  
 - **Dependencies**:
   - `jax>=0.5.0`
-  - `jaxlib>=0.5.0`
   - `numpy>=2.2.2`
-  - `scipy>=1.15.1`
   - `pandas>=2.2.3`
   - `matplotlib>=3.10.0`
 
@@ -165,6 +236,12 @@ These dependencies are automatically installed when you install TMMax via pip.
 
 ```bash
 pip install tmmax
+```
+
+**Check your setup:** print the versions, install path and JAX backend with
+
+```bash
+python -c "import tmmax; tmmax.show_versions()"
 ```
 
 ## Install from Source
@@ -175,13 +252,16 @@ cd tmmax
 pip install .
 ```
 
-You may also install optional dependencies for documentation, testing, or development:
+Optional features have their own extras:
 
 ```bash
-pip install tmmax[test]
-pip install tmmax[docs]
-pip install tmmax[dev]
+pip install "tmmax[fit]"         # optax optimizers
+pip install "tmmax[fit-scipy]"   # SciPy optimizers and least squares
+pip install "tmmax[rii]"         # refractiveindex.info pages
+pip install "tmmax[cli]"         # stack files in YAML for the command line
 ```
+
+The tools for development are dependency groups: `pip install -e . --group dev`.
 
 ## Running TMMax on CPU, GPU, and TPU
 
@@ -261,6 +341,7 @@ TMMax also supports TPU computation through JAX on Google Cloud or Colab TPUs.
 
 ```python
 import jax
+
 print(jax.devices())
 ```
 
@@ -301,7 +382,7 @@ pytest tests/test_integration.py
 
 ### Benchmark Validation
 
-TMMax includes performance benchmarks for JAX and vectorized TMM implementations.  
+TMMax includes performance benchmarks for JAX and vectorized TMM implementations, and an [accuracy page](https://tmmax.readthedocs.io/en/latest/user_guide/accuracy.html) with measured float32 and x64 errors from 1 to 1000 layers (plus the precision policy).  
 To verify benchmark correctness:
 
 ```bash
@@ -319,22 +400,16 @@ Contributions are welcome! To set up a development environment:
 ```bash
 git clone https://github.com/bahremsd/tmmax.git
 cd tmmax
-pip install -e .[dev]
+pip install -e . --group dev
 ```
 
-Before submitting a pull request, please:
-
-- Run code formatting:
+Before submitting a pull request, please run
 
 ```bash
-black tmmax
-ruff check tmmax
-```
-
-- Run all tests:
-
-```bash
-pytest
+ruff check . && ruff format .   # style
+mypy tmmax                      # types
+lint-imports                    # package layers
+pytest                          # tests
 ```
 
 
@@ -344,6 +419,19 @@ We warmly welcome contributions from the community to improve TMMax. This projec
 [Contribution Guidelines](https://tmmax.readthedocs.io/en/latest/contributing.html)
 in the documentation.
 
+
+## Reporting a bug
+
+Use the bug-report form on GitHub and paste the output of
+
+```bash
+python -c "import tmmax; tmmax.show_versions()"
+```
+
+It lists the tmmax version, install path and commit, Python, NumPy and the JAX
+backend and devices. The install path may contain your user name; you can redact
+it. Include a minimal script and the expected versus actual numbers, shapes and
+dtypes.
 
 ## License
 
@@ -373,3 +461,7 @@ If you find the `tmmax` library beneficial in your work, we kindly ask that you 
 For any questions, suggestions, or issues you encounter, feel free to [open an issue](https://github.com/bahremsd/tmmax/issues) on the GitHub repository. This not only ensures that your concern is shared with the community but also allows for collaborative problem-solving and creates a helpful reference for similar challenges in the future. If you would like to collaborate or contribute to the code, you can contact me via email.
 
 Bahrem Serhat Danis - bdanis23@ku.edu.tr
+
+## Citation
+
+If you use tmmax in your work, please cite the JOSS paper. A machine-readable citation is provided in [`CITATION.cff`](CITATION.cff).

@@ -1,0 +1,10 @@
+{
+  "case_id": "sample6",
+  "code": "tmm 0.2.0",
+  "content_sha256": "7ea7834862f5c21130ad87a6218797308d09dc41e01968c6eb102705dced4de1",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 2aa976e7becd15ce3c49a1349a0cc4b50e865c5e",
+  "numpy": "2.5.3"
+}

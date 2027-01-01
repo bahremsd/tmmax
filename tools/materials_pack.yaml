@@ -1,0 +1,42 @@
+# Named materials shipped in tmmax/materials/data (MAT-07, MAT-08). Built by tools/build_materials.py from the pinned release of refractiveindex.info.
+# "for" is searched by tmmax.io.list_materials. A name is never reused for other data. Requested but not shipped, because no source with a clear
+# licence was found: SiO2 and Ta2O5 films from ion beam sputtering, LPCVD Si3N4, thermal SiO2, FTO, SnO2, spiro-OMeTAD, PTAA, C60, a-Si:H.
+rii_tag: v2026-05-24
+license: CC0-1.0
+materials:
+  - {name: Si_Green2008, page: main/Si/nk/Green-2008.yml, for: [pv, semiconductor]}
+  - {name: Si_Schinke2015, page: main/Si/nk/Schinke.yml, for: [pv, semiconductor]}
+  - {name: aSi_Pierce1972, page: main/Si/nk/Pierce.yml, for: [pv, semiconductor, amorphous]}
+  - {name: Ge_Nunley2016, page: main/Ge/nk/Nunley.yml, for: [semiconductor]}
+  - {name: SiO2_Malitson1965, page: main/SiO2/nk/Malitson.yml, for: [glass, substrate, fused silica]}
+  - {name: SiO2_IBAD_Gao2013, page: main/SiO2/nk/Gao.yml, for: [coating, film]}
+  - {name: SiO2_sputter_Lemarchand2013, page: main/SiO2/nk/Lemarchand.yml, for: [coating, film]}
+  - {name: Ta2O5_IBAD_Gao2012, page: main/Ta2O5/nk/Gao.yml, for: [coating, film]}
+  - {name: Ta2O5_evap_Franta2015, page: main/Ta2O5/nk/Franta-2015.yml, for: [coating, film]}
+  - {name: Nb2O5_sputter_Lemarchand2013, page: main/Nb2O5/nk/Lemarchand.yml, for: [coating, film]}
+  - {name: TiO2_ALD_Siefke2016, page: main/TiO2/nk/Siefke.yml, for: [coating, film, pv]}
+  - {name: HfO2_evap_Franta2015, page: main/HfO2/nk/Franta.yml, for: [coating, film]}
+  - {name: Si3N4_Luke2015, page: main/Si3N4/nk/Luke.yml, for: [coating, film]}
+  - {name: SiN_PECVD_Vogt2015, page: main/Si3N4/nk/Vogt-1.yml, for: [coating, film, pv]}
+  - {name: MgF2_Dodge1984_o, page: main/MgF2/nk/Dodge-o.yml, for: [coating, crystal]}
+  - {name: MgF2_Dodge1984_e, page: main/MgF2/nk/Dodge-e.yml, for: [coating, crystal]}
+  - {name: Sapphire_Malitson1972_o, page: main/Al2O3/nk/Malitson-o.yml, for: [substrate, crystal]}
+  - {name: Sapphire_Malitson1972_e, page: main/Al2O3/nk/Malitson-e.yml, for: [substrate, crystal]}
+  - {name: NBK7_Schott, page: specs/schott/optical/N-BK7.yml, for: [glass, substrate]}
+  - {name: SodaLime_Rubin1985_clear, page: glass/misc/soda-lime/nk/Rubin-clear.yml, for: [glass, substrate, pv]}
+  - {name: H2O_Hale1973, page: main/H2O/nk/Hale.yml, for: [liquid]}
+  - {name: Ag_Jiang2016, page: main/Ag/nk/Jiang.yml, for: [metal, pv]}
+  - {name: Ag_JohnsonChristy1972, page: main/Ag/nk/Johnson.yml, for: [metal, pv]}
+  - {name: Au_Olmon2012_evap, page: main/Au/nk/Olmon-ev.yml, for: [metal, pv]}
+  - {name: Au_JohnsonChristy1972, page: main/Au/nk/Johnson.yml, for: [metal, pv]}
+  - {name: Al_McPeak2015, page: main/Al/nk/McPeak.yml, for: [metal, pv]}
+  - {name: Cu_McPeak2015, page: main/Cu/nk/McPeak.yml, for: [metal]}
+  - {name: Cr_JohnsonChristy1974, page: main/Cr/nk/Johnson.yml, for: [metal]}
+  - {name: Ti_JohnsonChristy1974, page: main/Ti/nk/Johnson.yml, for: [metal]}
+  - {name: ITO_Moerland2016, page: other/mixed crystals/In2O3-SnO2/nk/Moerland.yml, for: [pv, conductor]}
+  - {name: ZnO_Stelling2017, page: main/ZnO/nk/Stelling.yml, for: [pv, transport layer]}
+  - {name: MoO3_Stelling2017, page: main/MoO3/nk/Stelling.yml, for: [pv, transport layer]}
+  - {name: P3HTPCBM_Stelling2017, page: other/mixed organic/P3HT-PC61BM/nk/Stelling.yml, for: [pv, absorber, organic]}
+  - {name: MAPbI3_Phillips2015, page: other/perovskite/CH3NH3PbI3/nk/Phillips.yml, for: [pv, absorber, perovskite]}
+  - {name: MAPbI3_Ball2015, page: other/perovskite/CH3NH3PbI3/nk/Ball.yml, for: [pv, absorber, perovskite]}
+  - {name: MAPbI3_Leguy2015, page: other/perovskite/CH3NH3PbI3/nk/Leguy.yml, for: [pv, absorber, perovskite]}

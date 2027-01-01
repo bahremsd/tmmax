@@ -9,14 +9,19 @@ dynamic = ["version", "description"]
 
 # Clear metadata improves distribution and transparency
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 keywords = ["tmm", "optics", "photonics", "jax", "thin", "film", "dielectic", "vectorization", "jit", "coating"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Intended Audience :: Science/Research",
 ]
 
 # Runtime dependencies
@@ -25,42 +30,84 @@ dependencies = [
   "matplotlib>=3.10.0",
   "numpy>=2.2.2",
   "pandas>=2.2.3",
-  "scipy>=1.15.1"
 ]
 
 [project.optional-dependencies]
-# Extras are recommended because they let people install only what they need:
-# - tests → run the test suite
-# - docs  → build the documentation
-# - dev   → contribute with linting, formatting, and type-checking
+# Optional features. An extra is added together with the first feature that uses it.
+fit = ["optax>=0.2.4"]            # tmmax.optim.optax_minimize
+fit-scipy = ["scipy>=1.15.1"]     # the SciPy adapters of tmmax.optim and tmmax.fit
+cli = ["pyyaml>=6.0"]             # stack files in YAML (tmmax run stack.yaml)
+rii = ["pyyaml>=6.0"]             # refractiveindex.info pages (tmmax.io.load_rii)
+# Developer tools. They mirror the dependency groups below and stay until 2.2.0.
 test = [
-  "pytest>=8.0",
+  "pytest>=8.0,<9.2",   # 9.2.0: pytest.approx fails for JAX arrays
   "pytest-cov>=5.0",
+  "pytest-xdist>=3.5",
   "coverage[toml]>=7.5",
-  "hypothesis>=6.0",
+  "hypothesis>=6.100",
   "tmm==0.2.0",
-  "matplotlib",
+  "scipy>=1.15.1",
+  "optax>=0.2.4",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
 ]
-
 docs = [
-  "sphinx==7.1.2",
-  "sphinx-rtd-theme==1.3.0rc1",
-  "sphinx-favicon==1.0.1",
-  "furo==2025.7.19",
+  "sphinx>=7.2",
+  "furo>=2025.7.19",
+  "sphinx-favicon>=1.0.1",
   "sphinxcontrib-bibtex",
   "nbsphinx",
   "nbconvert",
-  "ipykernel"
+  "ipykernel",
+  "nbmake",
+  "tmm==0.2.0",
+  "scipy>=1.15.1",
+  "optax>=0.2.4",
+  "pyyaml>=6.0",
+  "ipywidgets>=8.0",
 ]
-
 dev = [
   "ruff>=0.6",
-  "black>=24.0",
   "pre-commit>=3.6",
   "mypy>=1.10",
   "build>=1.2",
-  "twine>=5.0"
+  "twine>=5.0",
+  "import-linter>=2.0",
 ]
+
+[dependency-groups]
+test = [
+  "pytest>=8.0,<9.2",   # 9.2.0: pytest.approx fails for JAX arrays
+  "pytest-cov>=5.0",
+  "pytest-xdist>=3.5",
+  "coverage[toml]>=7.5",
+  "hypothesis>=6.100",
+  "tmm==0.2.0",
+  "scipy>=1.15.1",
+  "optax>=0.2.4",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
+]
+docs = [
+  "sphinx>=7.2",
+  "furo>=2025.7.19",
+  "sphinx-favicon>=1.0.1",
+  "sphinxcontrib-bibtex",
+  "nbsphinx",
+  "nbconvert",
+  "ipykernel",
+  "nbmake",
+  "tmm==0.2.0",
+  "scipy>=1.15.1",
+  "optax>=0.2.4",
+  "pyyaml>=6.0",
+  "ipywidgets>=8.0",
+]
+lint = ["ruff>=0.6", "pre-commit>=3.6", "mypy>=1.10", "import-linter>=2.0"]
+dev = [{include-group = "test"}, {include-group = "lint"}, "build>=1.2", "twine>=5.0"]
+
+[project.scripts]
+tmmax = "tmmax.cli.main:main"
 
 [project.urls]
 Homepage = "https://github.com/bahremsd/tmmax"
@@ -68,9 +115,135 @@ Repository = "https://github.com/bahremsd/tmmax"
 Issues = "https://github.com/bahremsd/tmmax/issues"
 Documentation = "https://tmmax.readthedocs.io/en/latest/"
 
+[tool.flit.sdist]   # the source archive can be tested: conda-forge and Linux distributions do that
+include = ["CHANGELOG.md", "CITATION.cff", "CONTRIBUTING.md", "LICENSE", "README.md", "benchmarks/_harness.py", "benchmarks/suite.py", "tests/", "tools/*.py", "tools/*.txt", "tools/*.yaml"]
+exclude = ["tests/**/__pycache__"]
+
+[tool.ruff]
+line-length = 150
+extend-exclude = ["docs/source", "examples", "benchmarks", "paper", "tests/golden/data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501", "E731", "E741"]   # long comments, short lambdas and optics names such as l and I
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_imports.py" = ["F401"]
+"tests/**" = ["E402", "E743", "F841"]
+"tools/*" = ["E402"]
+"tmmax-problems/*" = ["E402"]   # double precision is switched on before the other imports
+# the modules of version 1.0 pass names on that other code imports from them
+"tmmax/{__init__,tmm,angle,wavevector,fresnel,reflect_transmit,cascaded_matmul,data,analysis,plots}.py" = ["F401", "E402", "E711", "E743"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]   # the frozen modules of version 1 are not annotated completely
+module = [
+  "tmmax.tmm", "tmmax.angle", "tmmax.wavevector", "tmmax.fresnel", "tmmax.reflect_transmit", "tmmax.cascaded_matmul",
+  "tmmax.data", "tmmax.analysis", "tmmax.plots",
+]
+ignore_errors = true
+
+[[tool.mypy.overrides]]   # unpacked tuples, optional fields and callables of JAX confuse mypy here; names, attributes and returns are checked
+module = [
+  "tmmax.experimental.*", "tmmax.design.*", "tmmax.fit.*", "tmmax.ultrafast.*", "tmmax.color.*", "tmmax.manufacturing.*", "tmmax.ellipsometry.*",
+  "tmmax.pv.*", "tmmax.plasmonics.*", "tmmax.fields.*", "tmmax.thermal.*", "tmmax.measurement.*", "tmmax.optim.*", "tmmax.plot.*", "tmmax.compat.*",
+]
+disable_error_code = ["arg-type", "assignment", "union-attr", "index", "call-arg", "operator", "misc", "var-annotated"]
+
 [tool.coverage.run]
 branch = true
 source = ["tmmax"]
 
 [tool.pytest.ini_options]
-addopts = "-q --cov=tmmax --cov-report=term-missing"
+testpaths = ["tests"]
+pythonpath = ["tests", "tools", "benchmarks"]
+addopts = "-q --import-mode=importlib --strict-markers -m 'not slow and not network and not notebooks and not gpu'"
+xfail_strict = true
+filterwarnings = ["error::DeprecationWarning:tmmax"]
+markers = [
+  "slow: >10 s, nightly job",
+  "golden_exact: bit-identical (T1)",
+  "golden_tol: tolerance tier (T2/T3)",
+  "x64: needs JAX_ENABLE_X64=1",
+  "network: needs internet",
+  "notebooks: runs notebooks",
+  "gpu: needs a GPU",
+  "golden: comparison against the frozen master outputs",
+  "known_bug: a golden case that is wrong today and is compared to its reference",
+  "reference: physics reference suite (analytic, cross-code, known bugs)",
+  "smoke: a few fast, platform-independent tests for the macOS/Windows jobs",
+  "benchmark: timing and memory benchmarks (run outside pytest)",
+  "property: property-based tests (reserved for TEST-06)",
+  "jax_transforms: jit/vmap/grad tests (reserved for TEST-07)",
+]
+# Package layers, checked by ``lint-imports`` in CI (docs/source/dev/extension_contract.rst).
+[tool.importlinter]
+root_package = "tmmax"
+include_external_packages = true
+exclude_type_checking_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Pure kernels do not touch I/O, plotting or pandas"
+type = "forbidden"
+source_modules = ["tmmax.core", "tmmax.stack", "tmmax.spectra"]
+forbidden_modules = ["matplotlib", "pandas"]
+
+[[tool.importlinter.contracts]]
+name = "New code never imports the legacy facades"
+type = "forbidden"
+source_modules = [
+  "tmmax.core", "tmmax.materials", "tmmax.stack", "tmmax.spectra", "tmmax.api", "tmmax.experimental",
+]
+forbidden_modules = [
+  "tmmax.tmm", "tmmax.angle", "tmmax.wavevector", "tmmax.fresnel", "tmmax.reflect_transmit",
+  "tmmax.cascaded_matmul", "tmmax.data", "tmmax.analysis", "tmmax.plots",
+]
+# MAT-03 host-side range check of the legacy tables; it is an edge helper, not a kernel.
+ignored_imports = ["tmmax.materials.range_check -> tmmax.data"]
+
+[[tool.importlinter.contracts]]
+name = "Layers"   # highest first; add a line when a package is created
+type = "layers"
+layers = [
+  "tmmax.cli",
+  "tmmax.plot",
+  "tmmax.experimental",
+  "tmmax.design",
+  "tmmax.fit",
+  "tmmax.ultrafast",
+  "tmmax.color",
+  "tmmax.manufacturing",
+  "tmmax.ellipsometry",
+  "tmmax.pv",
+  "tmmax.plasmonics",
+  "tmmax.fields",
+  "tmmax.thermal",
+  "tmmax.measurement",
+  "tmmax.sheets",
+  "tmmax.roughness",
+  "tmmax.interlayers",
+  "tmmax.profiles",
+  "tmmax.diagnostics",
+  "tmmax.optim",
+  "tmmax.perf",
+  "tmmax.batch",
+  "tmmax.api",
+  "tmmax.validate",
+  "tmmax.io",
+  "tmmax.stack",
+  "tmmax.spectra",
+  "tmmax.materials",
+  "tmmax.core",
+  "tmmax.roots",
+]
+ignored_imports = ["tmmax.materials.range_check -> tmmax.data"]
+
+[[tool.importlinter.contracts]]
+name = "optim imports no physics"
+type = "forbidden"
+source_modules = ["tmmax.optim"]
+forbidden_modules = ["tmmax.core", "tmmax.materials", "tmmax.stack", "tmmax.io", "tmmax.api"]

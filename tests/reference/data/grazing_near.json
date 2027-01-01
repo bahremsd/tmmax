@@ -1,0 +1,10 @@
+{
+  "case_id": "grazing_near",
+  "code": "tmm 0.2.0",
+  "content_sha256": "74d8c7ce6c96bc2efa8d406ec66984f0499d8d025feb3339c6f3f1d60f10489b",
+  "created": "2026-11-11",
+  "dtype": "float64",
+  "generator": "tools/make_reference_tmm.py",
+  "nk_source": "tmmax.data.create_nk_list @ 9a81ba7e0848b132830b12e87a22a5bda1f3f94e",
+  "numpy": "2.5.3"
+}
